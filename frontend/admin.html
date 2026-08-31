@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工单管理 - 智能客诉系统</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text: #0f172a;
+      --sub: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --red: #dc2626;
+      --amber: #d97706;
+      --green: #16a34a;
+      --gray: #64748b;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .grid-bg {
+      position: fixed; inset: 0; z-index: -5;
+      background-image:
+        linear-gradient(rgba(15,23,42,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,23,42,.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .glow-top {
+      position: fixed; top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,99,235,.08), transparent 70%);
+      z-index: -3;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+    /* ===== Header ===== */
+    .header { margin-bottom: 28px; }
+    .header h1 { font-size: 22px; font-weight: 700; color: var(--text); }
+    .header p { font-size: 13px; color: var(--sub); margin-top: 4px; }
+
+    /* ===== Stats ===== */
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+    .stat-card {
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.03);
+    }
+    .stat-number { font-size: 28px; font-weight: 800; line-height: 1.2; }
+    .stat-label { font-size: 12px; color: var(--sub); margin-top: 4px; font-weight: 500; }
+    .stat-card.total .stat-number { color: var(--text); }
+    .stat-card.pending .stat-number { color: var(--amber); }
+    .stat-card.urgent .stat-number { color: var(--red); }
+    .stat-card.resolved .stat-number { color: var(--green); }
+
+    /* ===== Toolbar ===== */
+    .toolbar {
+      display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+      margin-bottom: 20px; padding: 16px 20px;
+      background: var(--surface); border-radius: 14px;
+      border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,.02);
+    }
+    .role-tabs {
+      display: flex; gap: 2px;
+      background: #f1f5f9; border-radius: 8px; padding: 2px;
+    }
+    .role-tab {
+      padding: 7px 16px; border: none; border-radius: 6px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      background: transparent; color: #475569; transition: all .15s;
+    }
+    .role-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+    .role-tab:active { opacity: .7; }
+
+    .status-filter {
+      padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 13px; background: var(--surface); color: var(--text); outline: none;
+      cursor: pointer;
+    }
+    .toolbar-search {
+      display: flex; gap: 0;
+      border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+      margin-left: auto;
+    }
+    .toolbar-search input {
+      padding: 7px 12px; border: none; outline: none;
+      font-size: 13px; width: 180px; background: var(--surface);
+    }
+    .toolbar-search button {
+      padding: 7px 14px; border: none; background: var(--text);
+      color: white; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .toolbar-search button:active { opacity: .8; }
+    .refresh-btn {
+      padding: 7px 14px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface); color: #475569; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: background .15s;
+    }
+    .refresh-btn:active { background: #f1f5f9; }
+
+    .toolbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    /* ===== Table ===== */
+    .ticket-table {
+      background: var(--surface); border-radius: 14px;
+      border: 1px solid var(--border); overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.02);
+    }
+    .table-header {
+      display: grid;
+      grid-template-columns: 120px 1fr 140px 90px 90px 130px;
+      gap: 0;
+      padding: 0;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .table-header span {
+      padding: 12px 16px; font-size: 11px; font-weight: 700; color: var(--sub);
+      text-transform: uppercase; letter-spacing: .5px;
+    }
+
+    .ticket-row {
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+      transition: background .12s;
+    }
+    .ticket-row:last-child { border-bottom: none; }
+    .ticket-row:hover { background: #fafbfc; }
+
+    .row-main {
+      display: grid;
+      grid-template-columns: 120px 1fr 140px 90px 90px 130px;
+      gap: 0; align-items: center;
+    }
+    .row-cell { padding: 14px 16px; font-size: 13px; min-width: 0; }
+
+    /* Urgency indicator */
+    .urgency-cell { display: flex; align-items: center; gap: 8px; }
+    .urgency-bar {
+      width: 4px; height: 28px; border-radius: 2px; flex-shrink: 0;
+    }
+    .urgency-bar.high { background: var(--red); }
+    .urgency-bar.medium { background: var(--amber); }
+    .urgency-bar.low { background: #cbd5e1; }
+
+    .urgency-text { font-weight: 600; font-size: 12px; }
+    .urgency-text.high { color: var(--red); }
+    .urgency-text.medium { color: var(--amber); }
+    .urgency-text.low { color: var(--gray); }
+
+    .ticket-id { font-family: monospace; font-weight: 700; font-size: 13px; color: var(--text); }
+    .ticket-model { color: #475569; }
+    .ticket-model .batch { color: var(--sub); font-size: 11px; }
+
+    .warranty-badge {
+      display: inline-block; padding: 2px 8px; border-radius: 4px;
+      font-size: 11px; font-weight: 600;
+    }
+    .warranty-badge.in { background: #f0fdf4; color: #166534; }
+    .warranty-badge.out { background: #fef2f2; color: #991b1b; }
+    .warranty-badge.unknown { background: #f1f5f9; color: #64748b; }
+
+    .status-badge {
+      display: inline-block; padding: 2px 10px; border-radius: 4px;
+      font-size: 11px; font-weight: 600;
+    }
+    .status-badge.pending { background: #fff7ed; color: #9a3412; }
+    .status-badge.done { background: #f0fdf4; color: #166534; }
+
+    /* Expand icon */
+    .expand-icon {
+      width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+      transition: transform .2s;
+      color: var(--sub); font-size: 12px; user-select: none;
+    }
+    .ticket-row.expanded .expand-icon { transform: rotate(180deg); }
+
+    /* ===== Expanded Detail Row ===== */
+    .row-detail-wrapper { max-height: 0; overflow: hidden; transition: max-height .25s ease; }
+    .ticket-row.expanded .row-detail-wrapper { max-height: 600px; }
+    .row-detail {
+      padding: 0 16px 16px 16px;
+      border-top: 1px solid #f1f5f9;
+      background: #fafbfc;
+    }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .detail-section { }
+    .detail-section h4 {
+      font-size: 11px; font-weight: 700; color: var(--sub);
+      text-transform: uppercase; letter-spacing: .5px;
+      margin-bottom: 8px; padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-row { display: flex; gap: 8px; font-size: 13px; padding: 4px 0; }
+    .detail-label { color: var(--sub); flex-shrink: 0; min-width: 64px; }
+    .detail-value { color: var(--text); word-break: break-word; }
+    .detail-reply {
+      margin-top: 8px; font-size: 13px; color: #334155;
+      background: var(--surface); padding: 10px 14px;
+      border-radius: 8px; line-height: 1.6; white-space: pre-wrap;
+      border-left: 3px solid var(--primary); word-break: break-word;
+    }
+
+    .row-actions { margin-top: 14px; display: flex; gap: 8px; justify-content: flex-end; }
+    .action-btn {
+      padding: 7px 18px; border-radius: 8px; border: none;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all .15s;
+    }
+    .action-btn:active { transform: scale(.97); }
+    .action-btn.process { background: var(--text); color: white; }
+    .action-btn.process:hover { background: #1e293b; }
+    .action-btn.process:disabled { background: #94a3b8; cursor: not-allowed; }
+    .action-btn.processed { background: #f1f5f9; color: #94a3b8; cursor: default; }
+
+    /* ===== Empty State ===== */
+    .empty-state { text-align: center; padding: 64px 20px; color: #94a3b8; }
+    .empty-state .icon-box {
+      width: 56px; height: 56px; margin: 0 auto 14px;
+      border-radius: 50%; background: #f1f5f9;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .empty-state .icon-box svg { width: 28px; height: 28px; stroke: #94a3b8; stroke-width: 1.5; fill: none; }
+    .empty-state .main-msg { font-size: 15px; font-weight: 600; color: #64748b; }
+    .empty-state .sub-msg { font-size: 13px; margin-top: 4px; }
+
+    /* ===== Loading ===== */
+    .loading-state { text-align: center; padding: 48px 20px; }
+    .loading-state .spinner {
+      width: 28px; height: 28px; margin: 0 auto 10px;
+      border: 3px solid #e2e8f0; border-top-color: var(--primary);
+      border-radius: 50%; animation: spin .6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== Toast ===== */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #1e293b; color: white;
+      padding: 10px 24px; border-radius: 10px;
+      font-size: 13px; font-weight: 500;
+      opacity: 0; transition: all .3s; z-index: 1000; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="glow-top"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>工单管理</h1>
+      <p>监控、筛选与处理客户投诉工单</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card total"><div class="stat-number" id="statTotal">--</div><div class="stat-label">总工单</div></div>
+      <div class="stat-card pending"><div class="stat-number" id="statPending">--</div><div class="stat-label">未处理</div></div>
+      <div class="stat-card urgent"><div class="stat-number" id="statUrgent">--</div><div class="stat-label">紧急工单</div></div>
+      <div class="stat-card resolved"><div class="stat-number" id="statResolved">--</div><div class="stat-label">已处理</div></div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="role-tabs">
+        <button class="role-tab active" data-role="">全部</button>
+        <button class="role-tab" data-role="frontline">一线 (普通)</button>
+        <button class="role-tab" data-role="manager">部门 (中等)</button>
+        <button class="role-tab" data-role="general">总经理 (紧急)</button>
+      </div>
+      <select id="statusFilter" class="status-filter">
+        <option value="">全部状态</option>
+        <option value="未处理">未处理</option>
+        <option value="已处理">已处理</option>
+      </select>
+      <div class="toolbar-search">
+        <input type="text" id="searchInput" placeholder="工单号 / 订单号 / SN" />
+        <button id="searchBtn">检索</button>
+      </div>
+      <button id="refreshBtn" class="refresh-btn">刷新</button>
+    </div>
+
+    <!-- Table -->
+    <div class="ticket-table" id="ticketTable">
+      <div class="table-header">
+        <span>紧急度</span>
+        <span>工单信息</span>
+        <span>产品</span>
+        <span>质保</span>
+        <span>状态</span>
+        <span>时间</span>
+      </div>
+      <div id="tableBody"></div>
+    </div>
+
+    <!-- Back link -->
+    <div style="margin-top: 24px; text-align: center;">
+      <a href="welcome.html" style="color: var(--sub); font-size: 13px; text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px;">返回首页</a>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

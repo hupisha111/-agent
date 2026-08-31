@@ -1,0 +1,13 @@
+.idea/
+venv/
+__pycache__/
+*.pyc
+.env
+uploads/
+chroma_db/
+data/sop_db/
+*.db
+*.log
+~$*
+.claude
+CLAUDE.md
