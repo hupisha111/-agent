@@ -2,7 +2,7 @@
 
 > 一路从"让服务启动起来"到"服务能跑"的过程中，实打实踩过/问过的技术点。
 > 按从底到顶的层次组织，每一层都是项目里的真实代码位置。
-> 最后更新：2026-08-21
+> 最后更新：2026-09-01
 
 ---
 
@@ -194,3 +194,43 @@
 - **结论**：ocr_utils.py 加 `enable_mkldnn=False`；另发现 PaddleOCR3.7 返回格式从 `[[bbox,(text,conf)]]` 变为 dict(OCRResult)，`_ocr_image/_ocr_video` 解析同步改为读 `rec_texts/rec_scores`。
 - **验证**：B1/B3 通过——电源适配器铭牌文字成功提取进对话，agent 能识别并利用图片内容、识别模态不匹配。
 - **沉淀**：测试失败要追到最底层异常，别停在现象层归因；库的兜底逻辑（except 返回空）会吞掉真异常，诊断时要绕过它。
+
+### 决策点 9.6 数据库改造：商品档案表 + save_ticket 反查补全（2026-09-01）
+
+- **场景**：9.5 定了"SN 档案表"方向，本次从底层往上落地：warranty_records → product_records 商品档案表，支撑"知道 SN 反查 model/batch/order/expire"。
+- **用户思路**：
+  - 改造顺序从底层往上：先改表 → 再改查询函数 → 再改 tool，不依赖上层的不先动
+  - warranty_records 直接改造为 product_records（sn_code 主键 + expire_date/model_number/batch_code/order_id）
+  - save_ticket 签名大幅简化：删掉 order_id/model_number/batch_code 参数，只收 sn_code，由 generate_extracted_data 从档案表反查补全 extracted_data
+  - 决策：SN 查不到 = 有误，直接丢弃（sn_code 字段置 None，不保留客户提供的值）
+- **我（AI）的补充**：
+  - 边界 bug：generate_extracted_data 查不到时 row 为 None，`row[0]` 会崩 → 必须兜底
+  - "返回 None vs 返回全 None dict"：extracted_data 是 insert_ticket 的契约（要调 `.get()`），必须永远是 dict，字段值允许 None；且 `dict.get(key, default)` 的默认值只在 key 不存在时生效，key 存在值为 None 时返回 None——所以整个 extracted_data 不能是 None，否则 insert_ticket 崩
+  - 兜底只放 generate_extracted_data 一处，save_ticket / insert_ticket 零改动
+  - 测试方法：临时脚本直接调函数（不启动服务），自己 `aiomysql.create_pool` 建池（lifespan 耦合太多不能直接调）、`asyncio.run` + async 主函数、用完 `pool.close()` + `wait_closed()`
+- **结论**：generate_extracted_data 查不到 → 返回四字段全 None dict；select_warranty 保持只返回 expire_date（专供 check_warranty 判断质保）
+- **验证**：三个 case 测试通过——存在的 SN→真实值（MW-2020/202011-B/ORD20201002）、不存在的 SN→全 None、None→全 None。`generate_extracted_data` 崩点消除。
+- **沉淀**：
+  - **接口契约**：返回类型稳定（永远是 dict），缺失用字段值 None 表达，比"有时 dict 有时 None"让调用方零判断
+  - **dict.get(key, default) 陷阱**：default 只在 key 不存在时生效，值为 None 时不生效
+  - **closed 是属性（bool）、close 才是方法**：`pool.closed()` → `'bool' object is not callable`
+  - **测试小功能** = 直接调函数列"输入→期望输出"表，不启动服务；await 只能在 async 函数里；连接池要手动 close（否则事件循环关闭后 GC 清理报 RuntimeError）
+
+### 决策点 9.7 prompt/SOP 补丁落地（A2/A7/C2/A5，2026-09-01）
+
+- **场景**：9.5 定案的四个补丁正式实施。
+- **改动明细**：
+  - **A2**（agent.py 规则5）：补"兜底规则适用于所有紧急度——低紧急度（缺件、咨询、操作疑问）同样不许无限追问或拒绝出单"
+  - **A7**（agent.py 规则6）：补"禁止追问，但必须先调用 RAG 检索应急处置 SOP，再生成高紧急工单并升级至总经理路由，不得跳过检索直接出单"——解决规则2（技术问题必须检索）与规则6（高紧急立即出单）的冲突
+  - **C2**（rag_simple.py query 重写 prompt）：加"疑似错别字或同音字（如'制令'疑似'制冷'）时保留原文，不臆测改写，交由检索环节处理"
+  - **A5**（sop_document.txt）：新增 2.2.5 洗衣机脱水/甩干异常、异响场景（关键词/话术/前置排障/路由），关键词映射表补一行
+- **结论**：改完必须重建 RAG 索引（删 `data/sop_db/` 后重启）。原因：`Chroma.from_documents` 对已存在 collection 是**追加**而非重建，不删会残留旧 chunk 并重复入库。
+- **验证**：待重测 A2/A7/C2/A5。
+
+---
+
+## 当前进度与下一步（截至 2026-09-01）
+
+- ✅ 数据库改造完成：product_records 表 + save_ticket 反查补全 + generate_extracted_data 兜底 + 三 case 验证通过
+- ✅ prompt 补丁（A2/A7/C2）+ SOP 补洗衣机关键词（A5）已落地，重测待进行
+

@@ -40,9 +40,12 @@ async def init_tables(pool) -> None:
                 )
             """)
             await cur.execute("""
-                CREATE TABLE IF NOT EXISTS warranty_records(
+                CREATE TABLE IF NOT EXISTS product_records(
                     sn_code VARCHAR(30) PRIMARY KEY,
-                    expire_date DATE NOT NULL
+                    expire_date DATE NOT NULL,
+                    model_number VARCHAR(30) NOT NULL,
+                    batch_code VARCHAR(30) NOT NULL,
+                    order_id VARCHAR(50) NOT NULL
                 )
             """)
         await conn.commit()
@@ -84,12 +87,12 @@ async def insert_ticket(pool, ticket: dict) -> None:
             )
         await conn.commit()
 
-#查询warranty_records
+#查询product_records
 async def select_warranty(pool,sn_code):
     async with pool.acquire() as conn:
         async with conn.cursor() as cur:
             await cur.execute(
-                "SELECT expire_date FROM warranty_records WHERE sn_code = %s",(sn_code,)
+                "SELECT expire_date FROM product_records WHERE sn_code = %s",(sn_code,)
             )
             row = await cur.fetchone()
     return row[0] if row else None
@@ -114,3 +117,31 @@ async def generate_ticket_id(pool) -> str:
             seq = (await cur.fetchone())[0]#fetchone()取出的是(seq,)的tuple格式数据,因为不知道tuple里面有几个字段,所以用tuple,然后再[0]取出seq数据.
         await conn.commit()
     return f"CS-{today}-{seq:04d}"
+
+async def generate_extracted_data(pool,sn_code):
+    async with pool.acquire() as conn:
+        async with conn.cursor() as cur:
+            await cur.execute(
+                """
+                SELECT model_number,batch_code,order_id FROM product_records WHERE sn_code = %s
+                """,
+                (sn_code,),
+
+            )
+            row = await cur.fetchone()
+            if row is None:
+                extracted_data = {
+                    "sn_code": None,
+                    "model_number": None,
+                    "batch_code": None,
+                    "order_id": None,
+                }
+            else:
+                extracted_data = {
+                    "sn_code": sn_code,
+                    "model_number": row[0],
+                    "batch_code": row[1],
+                    "order_id": row[2],
+                }
+        await conn.commit()
+    return extracted_data

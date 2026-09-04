@@ -1,7 +1,7 @@
 import logging
 from typing import Literal
 
-from backend.database import insert_ticket, generate_ticket_id
+from backend.database import insert_ticket, generate_ticket_id, generate_extracted_data
 from langchain_core.tools import tool
 
 logger = logging.getLogger(__name__)
@@ -32,9 +32,6 @@ def make_save_ticket(pool):
             "general_manager_dashboard",
         ],
         auto_reply_sent: str,
-        order_id: str | None = None,
-        model_number: str | None = None,
-        batch_code: str | None = None,
         sn_code: str | None = None,
         warranty_status: Literal[
             "In_Warranty", "Out_of_Warranty", "Unknown"
@@ -48,22 +45,15 @@ def make_save_ticket(pool):
             urgency_level: 紧急度（low / medium / high）
             routing_decision: 路由分派对象（frontline_worker / manager_dashboard / general_manager_dashboard）
             auto_reply_sent: 发送给客户的自动回复内容
-            order_id: 订单号（可选）
-            model_number: 产品型号（可选）
-            batch_code: 批次号（可选）
             sn_code: 产品序列号（可选，缺失不影响出单）
             warranty_status: 质保状态（可选，缺省为 Unknown）
         """
         # 扁平参数重组回数据库期望的嵌套结构
         ticket_id = await generate_ticket_id(pool)
+        extracted_data = await generate_extracted_data(pool,sn_code)
         ticket = {
             "ticket_id": ticket_id,
-            "extracted_data": {
-                "order_id": order_id,
-                "model_number": model_number,
-                "batch_code": batch_code,
-                "sn_code": sn_code,
-            },
+            "extracted_data": extracted_data,
             "agent_business_assessment": {
                 "issue_category": issue_category,
                 "business_impact": business_impact,

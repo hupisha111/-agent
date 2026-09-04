@@ -63,6 +63,7 @@ def make_rag(file_path: str = str(BASE_DIR/"data/sop/sop_document.txt"),
     prompt_template = """
     你的任务是把用户问题(query)改写成更适合用来转变为向量和进行语义匹配的形式,
     你需要优化query的表达,消除模糊不清的地方,但不能添加query没有表达的意思
+    如果疑似存在错别字或同音字（如"制令"疑似"制冷"），保留原文用词，不要臆测改写，交由检索环节处理
     用户问题:{query}
     你的返回结果只有优化好的query,不包含其他无关部分"""
 
