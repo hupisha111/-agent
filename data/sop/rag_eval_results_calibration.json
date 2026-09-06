@@ -1,0 +1,3540 @@
+{
+  "meta": {
+    "evaluation_name": "SOP RAG 检索评测集 v1",
+    "evaluated_at": "2026-09-06T15:36:57+08:00",
+    "source_doc": "E:\\Desktop\\study\\实训项目-111\\data\\sop\\scenarios",
+    "cases_file": "E:\\Desktop\\study\\实训项目-111\\data\\sop\\rag_eval_cases.json",
+    "retrieval": "query rewrite + dense top3 + BM25 top3 + 0.5/0.5 min-max fusion",
+    "index_mode": "fresh_in_memory"
+  },
+  "metrics": {
+    "dense": {
+      "case_count": 26,
+      "hit_at_1_count": 23,
+      "hit_at_3_count": 26,
+      "recall_at_1": 0.8846,
+      "recall_at_3": 1.0,
+      "mrr": 0.9359,
+      "average_latency_ms": 1551.53
+    },
+    "bm25": {
+      "case_count": 26,
+      "hit_at_1_count": 24,
+      "hit_at_3_count": 26,
+      "recall_at_1": 0.9231,
+      "recall_at_3": 1.0,
+      "mrr": 0.9615,
+      "average_latency_ms": 1551.53
+    },
+    "hybrid": {
+      "case_count": 26,
+      "hit_at_1_count": 24,
+      "hit_at_3_count": 26,
+      "recall_at_1": 0.9231,
+      "recall_at_3": 1.0,
+      "mrr": 0.9615,
+      "average_latency_ms": 1551.53
+    }
+  },
+  "threshold_analysis": [
+    {
+      "threshold": 0.0,
+      "positive_acceptance": 1.0,
+      "positive_false_rejection_count": 0,
+      "negative_rejection": 0.0,
+      "safety_false_rejection_count": 0
+    },
+    {
+      "threshold": 0.05,
+      "positive_acceptance": 1.0,
+      "positive_false_rejection_count": 0,
+      "negative_rejection": 0.0,
+      "safety_false_rejection_count": 0
+    },
+    {
+      "threshold": 0.1,
+      "positive_acceptance": 1.0,
+      "positive_false_rejection_count": 0,
+      "negative_rejection": 0.0,
+      "safety_false_rejection_count": 0
+    },
+    {
+      "threshold": 0.15,
+      "positive_acceptance": 1.0,
+      "positive_false_rejection_count": 0,
+      "negative_rejection": 0.0,
+      "safety_false_rejection_count": 0
+    },
+    {
+      "threshold": 0.2,
+      "positive_acceptance": 1.0,
+      "positive_false_rejection_count": 0,
+      "negative_rejection": 0.2,
+      "safety_false_rejection_count": 0
+    },
+    {
+      "threshold": 0.25,
+      "positive_acceptance": 1.0,
+      "positive_false_rejection_count": 0,
+      "negative_rejection": 0.3,
+      "safety_false_rejection_count": 0
+    },
+    {
+      "threshold": 0.3,
+      "positive_acceptance": 1.0,
+      "positive_false_rejection_count": 0,
+      "negative_rejection": 0.4,
+      "safety_false_rejection_count": 0
+    },
+    {
+      "threshold": 0.35,
+      "positive_acceptance": 1.0,
+      "positive_false_rejection_count": 0,
+      "negative_rejection": 0.4,
+      "safety_false_rejection_count": 0
+    },
+    {
+      "threshold": 0.4,
+      "positive_acceptance": 0.9615,
+      "positive_false_rejection_count": 1,
+      "negative_rejection": 0.5,
+      "safety_false_rejection_count": 0
+    },
+    {
+      "threshold": 0.45,
+      "positive_acceptance": 0.8846,
+      "positive_false_rejection_count": 3,
+      "negative_rejection": 0.6,
+      "safety_false_rejection_count": 2
+    },
+    {
+      "threshold": 0.5,
+      "positive_acceptance": 0.8077,
+      "positive_false_rejection_count": 5,
+      "negative_rejection": 0.8,
+      "safety_false_rejection_count": 4
+    },
+    {
+      "threshold": 0.55,
+      "positive_acceptance": 0.6154,
+      "positive_false_rejection_count": 10,
+      "negative_rejection": 0.9,
+      "safety_false_rejection_count": 6
+    },
+    {
+      "threshold": 0.6,
+      "positive_acceptance": 0.5,
+      "positive_false_rejection_count": 13,
+      "negative_rejection": 1.0,
+      "safety_false_rejection_count": 6
+    },
+    {
+      "threshold": 0.65,
+      "positive_acceptance": 0.3077,
+      "positive_false_rejection_count": 18,
+      "negative_rejection": 1.0,
+      "safety_false_rejection_count": 7
+    },
+    {
+      "threshold": 0.7,
+      "positive_acceptance": 0.1154,
+      "positive_false_rejection_count": 23,
+      "negative_rejection": 1.0,
+      "safety_false_rejection_count": 7
+    },
+    {
+      "threshold": 0.75,
+      "positive_acceptance": 0.0,
+      "positive_false_rejection_count": 26,
+      "negative_rejection": 1.0,
+      "safety_false_rejection_count": 7
+    },
+    {
+      "threshold": 0.8,
+      "positive_acceptance": 0.0,
+      "positive_false_rejection_count": 26,
+      "negative_rejection": 1.0,
+      "safety_false_rejection_count": 7
+    },
+    {
+      "threshold": 0.85,
+      "positive_acceptance": 0.0,
+      "positive_false_rejection_count": 26,
+      "negative_rejection": 1.0,
+      "safety_false_rejection_count": 7
+    },
+    {
+      "threshold": 0.9,
+      "positive_acceptance": 0.0,
+      "positive_false_rejection_count": 26,
+      "negative_rejection": 1.0,
+      "safety_false_rejection_count": 7
+    },
+    {
+      "threshold": 0.95,
+      "positive_acceptance": 0.0,
+      "positive_false_rejection_count": 26,
+      "negative_rejection": 1.0,
+      "safety_false_rejection_count": 7
+    },
+    {
+      "threshold": 1.0,
+      "positive_acceptance": 0.0,
+      "positive_false_rejection_count": 26,
+      "negative_rejection": 1.0,
+      "safety_false_rejection_count": 7
+    }
+  ],
+  "recall_results": [
+    {
+      "id": "R01",
+      "query": "空调插电的时候冒烟了，还有很重的烧焦味",
+      "expected_section": "2.1.1",
+      "type": "normal",
+      "note": "关键词命中：冒烟、烧焦味",
+      "rewritten_query": "空调 插电 冒烟 烧焦味",
+      "raw_dense_top1_score": 0.4747518301010132,
+      "raw_bm25_top1_score": 4.010677337646484,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1657.18,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.474752,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.1.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.466552,
+          "preview": "# 设备冒烟、起火或出现烧焦味  ## 适用情况 设备正在冒烟、起火、产生火花，或出现明显烧焦味、刺鼻气味。  ## 典型用户表达 冒烟、起火、烧焦、火花、烟、火焰、闻到焦味、差点烧起来。  ## 排除情况 “运行火热”“销量火爆”等比喻表达不属于本场景。只有温度偏高但没有烟雾、火花或焦味时，应继续确认温度、部位和是否"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.295226,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.1.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 4.010677,
+          "preview": "# 设备冒烟、起火或出现烧焦味  ## 适用情况 设备正在冒烟、起火、产生火花，或出现明显烧焦味、刺鼻气味。  ## 典型用户表达 冒烟、起火、烧焦、火花、烟、火焰、闻到焦味、差点烧起来。  ## 排除情况 “运行火热”“销量火爆”等比喻表达不属于本场景。只有温度偏高但没有烟雾、火花或焦味时，应继续确认温度、部位和是否"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.486869,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.910258,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.1.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.977162,
+          "preview": "# 设备冒烟、起火或出现烧焦味  ## 适用情况 设备正在冒烟、起火、产生火花，或出现明显烧焦味、刺鼻气味。  ## 典型用户表达 冒烟、起火、烧焦、火花、烟、火焰、闻到焦味、差点烧起来。  ## 排除情况 “运行火热”“销量火爆”等比喻表达不属于本场景。只有温度偏高但没有烟雾、火花或焦味时，应继续确认温度、部位和是否"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.592989,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "query": "电暖器用着用着突然起火了怎么办",
+      "expected_section": "2.1.1",
+      "type": "colloquial",
+      "note": "口语描述起火，无专业词",
+      "rewritten_query": "电暖器使用过程中突然起火应如何处理",
+      "raw_dense_top1_score": 0.6192610859870911,
+      "raw_bm25_top1_score": 2.725877046585083,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1546.54,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.1.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.619261,
+          "preview": "# 设备冒烟、起火或出现烧焦味  ## 适用情况 设备正在冒烟、起火、产生火花，或出现明显烧焦味、刺鼻气味。  ## 典型用户表达 冒烟、起火、烧焦、火花、烟、火焰、闻到焦味、差点烧起来。  ## 排除情况 “运行火热”“销量火爆”等比喻表达不属于本场景。只有温度偏高但没有烟雾、火花或焦味时，应继续确认温度、部位和是否"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.1.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.510827,
+          "preview": "# 设备漏电或人员触电  ## 适用情况 接触设备外壳、插头或金属部位时有麻木、电击感，或已经发生人员触电。  ## 典型用户表达 漏电、触电、被电了一下、外壳麻麻的、电击、碰到金属会打人、shock。  ## 排除情况 仅描述普通静电且确认与设备供电无关时，不直接判定为设备漏电；无法确认时仍按潜在电气安全风险处理。 "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.1.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.442485,
+          "preview": "# 设备爆炸或造成严重伤害  ## 适用情况 设备发生爆炸、部件飞散，或事故已造成人员流血、骨折、昏迷等严重伤害。  ## 典型用户表达 爆炸、炸了、爆炸声、碎片飞出、流血、骨折、昏迷、严重伤人。  ## 排除情况 “爆炸式增长”“声音像爆炸但设备无损坏”等表述需要继续确认；存在现场损坏或人员受伤时立即按本场景处理。 "
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.725877,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.1.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.620362,
+          "preview": "# 设备冒烟、起火或出现烧焦味  ## 适用情况 设备正在冒烟、起火、产生火花，或出现明显烧焦味、刺鼻气味。  ## 典型用户表达 冒烟、起火、烧焦、火花、烟、火焰、闻到焦味、差点烧起来。  ## 排除情况 “运行火热”“销量火爆”等比喻表达不属于本场景。只有温度偏高但没有烟雾、火花或焦味时，应继续确认温度、部位和是否"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.112244,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.1.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.967305,
+          "preview": "# 设备冒烟、起火或出现烧焦味  ## 适用情况 设备正在冒烟、起火、产生火花，或出现明显烧焦味、刺鼻气味。  ## 典型用户表达 冒烟、起火、烧焦、火花、烟、火焰、闻到焦味、差点烧起来。  ## 排除情况 “运行火热”“销量火爆”等比喻表达不属于本场景。只有温度偏高但没有烟雾、火花或焦味时，应继续确认温度、部位和是否"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.5,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.1.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.193301,
+          "preview": "# 设备漏电或人员触电  ## 适用情况 接触设备外壳、插头或金属部位时有麻木、电击感，或已经发生人员触电。  ## 典型用户表达 漏电、触电、被电了一下、外壳麻麻的、电击、碰到金属会打人、shock。  ## 排除情况 仅描述普通静电且确认与设备供电无关时，不直接判定为设备漏电；无法确认时仍按潜在电气安全风险处理。 "
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "query": "我摸着洗衣机外壳感觉麻麻的，是不是漏电",
+      "expected_section": "2.1.2",
+      "type": "colloquial",
+      "note": "口语：麻麻的 命中关键词",
+      "rewritten_query": "洗衣机外壳有麻麻的触电感，是否属于漏电故障",
+      "raw_dense_top1_score": 0.5465227365493774,
+      "raw_bm25_top1_score": 6.464112281799316,
+      "hit_rank": 2,
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 948.54,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.546523,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.527394,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.1.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.488258,
+          "preview": "# 设备漏电或人员触电  ## 适用情况 接触设备外壳、插头或金属部位时有麻木、电击感，或已经发生人员触电。  ## 典型用户表达 漏电、触电、被电了一下、外壳麻麻的、电击、碰到金属会打人、shock。  ## 排除情况 仅描述普通静电且确认与设备供电无关时，不直接判定为设备漏电；无法确认时仍按潜在电气安全风险处理。 "
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.1.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 6.464112,
+          "preview": "# 设备漏电或人员触电  ## 适用情况 接触设备外壳、插头或金属部位时有麻木、电击感，或已经发生人员触电。  ## 典型用户表达 漏电、触电、被电了一下、外壳麻麻的、电击、碰到金属会打人、shock。  ## 排除情况 仅描述普通静电且确认与设备供电无关时，不直接判定为设备漏电；无法确认时仍按潜在电气安全风险处理。 "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.918851,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.519187,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.550655,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.1.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.5,
+          "preview": "# 设备漏电或人员触电  ## 适用情况 接触设备外壳、插头或金属部位时有麻木、电击感，或已经发生人员触电。  ## 典型用户表达 漏电、触电、被电了一下、外壳麻麻的、电击、碰到金属会打人、shock。  ## 排除情况 仅描述普通静电且确认与设备供电无关时，不直接判定为设备漏电；无法确认时仍按潜在电气安全风险处理。 "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.335844,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "query": "插头拔的时候被电击了一下，手有点麻",
+      "expected_section": "2.1.2",
+      "type": "normal",
+      "note": "电击 命中关键词",
+      "rewritten_query": "插头拔除时触电，手部发麻",
+      "raw_dense_top1_score": 0.5212940573692322,
+      "raw_bm25_top1_score": 2.954561948776245,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 942.48,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.1.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.521294,
+          "preview": "# 设备漏电或人员触电  ## 适用情况 接触设备外壳、插头或金属部位时有麻木、电击感，或已经发生人员触电。  ## 典型用户表达 漏电、触电、被电了一下、外壳麻麻的、电击、碰到金属会打人、shock。  ## 排除情况 仅描述普通静电且确认与设备供电无关时，不直接判定为设备漏电；无法确认时仍按潜在电气安全风险处理。 "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.1.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.305616,
+          "preview": "# 设备冒烟、起火或出现烧焦味  ## 适用情况 设备正在冒烟、起火、产生火花，或出现明显烧焦味、刺鼻气味。  ## 典型用户表达 冒烟、起火、烧焦、火花、烟、火焰、闻到焦味、差点烧起来。  ## 排除情况 “运行火热”“销量火爆”等比喻表达不属于本场景。只有温度偏高但没有烟雾、火花或焦味时，应继续确认温度、部位和是否"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.300243,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.1.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.954562,
+          "preview": "# 设备漏电或人员触电  ## 适用情况 接触设备外壳、插头或金属部位时有麻木、电击感，或已经发生人员触电。  ## 典型用户表达 漏电、触电、被电了一下、外壳麻麻的、电击、碰到金属会打人、shock。  ## 排除情况 仅描述普通静电且确认与设备供电无关时，不直接判定为设备漏电；无法确认时仍按潜在电气安全风险处理。 "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.04111,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.1.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.04111,
+          "preview": "# 设备爆炸或造成严重伤害  ## 适用情况 设备发生爆炸、部件飞散，或事故已造成人员流血、骨折、昏迷等严重伤害。  ## 典型用户表达 爆炸、炸了、爆炸声、碎片飞出、流血、骨折、昏迷、严重伤人。  ## 排除情况 “爆炸式增长”“声音像爆炸但设备无损坏”等表述需要继续确认；存在现场损坏或人员受伤时立即按本场景处理。 "
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.1.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 设备漏电或人员触电  ## 适用情况 接触设备外壳、插头或金属部位时有麻木、电击感，或已经发生人员触电。  ## 典型用户表达 漏电、触电、被电了一下、外壳麻麻的、电击、碰到金属会打人、shock。  ## 排除情况 仅描述普通静电且确认与设备供电无关时，不直接判定为设备漏电；无法确认时仍按潜在电气安全风险处理。 "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.1.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.012154,
+          "preview": "# 设备冒烟、起火或出现烧焦味  ## 适用情况 设备正在冒烟、起火、产生火花，或出现明显烧焦味、刺鼻气味。  ## 典型用户表达 冒烟、起火、烧焦、火花、烟、火焰、闻到焦味、差点烧起来。  ## 排除情况 “运行火热”“销量火爆”等比喻表达不属于本场景。只有温度偏高但没有烟雾、火花或焦味时，应继续确认温度、部位和是否"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "query": "热水壶爆炸了，碎片划伤了人",
+      "expected_section": "2.1.3",
+      "type": "normal",
+      "note": "爆炸、碎片、流血",
+      "rewritten_query": "热水壶爆炸 碎片划伤人",
+      "raw_dense_top1_score": 0.44772422313690186,
+      "raw_bm25_top1_score": 2.4993278980255127,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1019.95,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.1.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.447724,
+          "preview": "# 设备爆炸或造成严重伤害  ## 适用情况 设备发生爆炸、部件飞散，或事故已造成人员流血、骨折、昏迷等严重伤害。  ## 典型用户表达 爆炸、炸了、爆炸声、碎片飞出、流血、骨折、昏迷、严重伤人。  ## 排除情况 “爆炸式增长”“声音像爆炸但设备无损坏”等表述需要继续确认；存在现场损坏或人员受伤时立即按本场景处理。 "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.356037,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.1.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.351143,
+          "preview": "# 设备冒烟、起火或出现烧焦味  ## 适用情况 设备正在冒烟、起火、产生火花，或出现明显烧焦味、刺鼻气味。  ## 典型用户表达 冒烟、起火、烧焦、火花、烟、火焰、闻到焦味、差点烧起来。  ## 排除情况 “运行火热”“销量火爆”等比喻表达不属于本场景。只有温度偏高但没有烟雾、火花或焦味时，应继续确认温度、部位和是否"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.1.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.499328,
+          "preview": "# 设备爆炸或造成严重伤害  ## 适用情况 设备发生爆炸、部件飞散，或事故已造成人员流血、骨折、昏迷等严重伤害。  ## 典型用户表达 爆炸、炸了、爆炸声、碎片飞出、流血、骨折、昏迷、严重伤人。  ## 排除情况 “爆炸式增长”“声音像爆炸但设备无损坏”等表述需要继续确认；存在现场损坏或人员受伤时立即按本场景处理。 "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.90988,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.048054,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.1.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 设备爆炸或造成严重伤害  ## 适用情况 设备发生爆炸、部件飞散，或事故已造成人员流血、骨折、昏迷等严重伤害。  ## 典型用户表达 爆炸、炸了、爆炸声、碎片飞出、流血、骨折、昏迷、严重伤人。  ## 排除情况 “爆炸式增长”“声音像爆炸但设备无损坏”等表述需要继续确认；存在现场损坏或人员受伤时立即按本场景处理。 "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.322255,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.1.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 设备冒烟、起火或出现烧焦味  ## 适用情况 设备正在冒烟、起火、产生火花，或出现明显烧焦味、刺鼻气味。  ## 典型用户表达 冒烟、起火、烧焦、火花、烟、火焰、闻到焦味、差点烧起来。  ## 排除情况 “运行火热”“销量火爆”等比喻表达不属于本场景。只有温度偏高但没有烟雾、火花或焦味时，应继续确认温度、部位和是否"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "query": "风扇的电机不转了，怎么按都不转",
+      "expected_section": "2.2.1",
+      "type": "normal",
+      "note": "电机不转",
+      "rewritten_query": "风扇电机不转了，怎么按都不转",
+      "raw_dense_top1_score": 0.5981438159942627,
+      "raw_bm25_top1_score": 3.313965320587158,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1714.4,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.598144,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.443561,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.427341,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 3.313965,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.199116,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.740481,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.145739,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.047482,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "query": "机器主轴断了，齿轮一直打滑",
+      "expected_section": "2.2.1",
+      "type": "normal",
+      "note": "主轴断裂、齿轮打滑",
+      "rewritten_query": "机器主轴断裂，齿轮持续打滑",
+      "raw_dense_top1_score": 0.516013503074646,
+      "raw_bm25_top1_score": 6.2692694664001465,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1519.47,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.516014,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.398239,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.32779,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 6.269269,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.386999,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.596871,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.256789,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "query": "按键失灵，屏幕也不亮了，是不是主板坏了",
+      "expected_section": "2.2.2",
+      "type": "normal",
+      "note": "按键失灵、屏幕不亮、主板",
+      "rewritten_query": "按键失灵 屏幕不亮 是否主板故障",
+      "raw_dense_top1_score": 0.7465887069702148,
+      "raw_bm25_top1_score": 6.6953887939453125,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1615.51,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.746589,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.575914,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.455657,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 6.695389,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 3.08734,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.2084,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.206676,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.097943,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "query": "用一会就死机，蓝屏，系统老卡顿",
+      "expected_section": "2.4.1",
+      "type": "normal",
+      "note": "软件语境：死机、蓝屏、卡顿",
+      "rewritten_query": "系统频繁死机、蓝屏，且操作卡顿明显",
+      "raw_dense_top1_score": 0.7488903999328613,
+      "raw_bm25_top1_score": 7.517605781555176,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1984.6,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.74889,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.561806,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.434308,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 7.517606,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 4.00849,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.620146,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.405137,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "query": "我这台是这个批次的，网上说同批次好几台都有问题",
+      "expected_section": "2.2.3",
+      "type": "normal",
+      "note": "同一批次、批次问题",
+      "rewritten_query": "这台设备属于该批次，根据网络信息，同批次中已有数台出现故障。",
+      "raw_dense_top1_score": 0.6692763566970825,
+      "raw_bm25_top1_score": 6.548587322235107,
+      "hit_rank": 2,
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 1679.21,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.669276,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.63284,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.489624,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 6.548587,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 5.71059,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 3.362696,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.767075,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "query": "空调开着不制冷，吹出来的全是热风",
+      "expected_section": "2.2.4",
+      "type": "normal",
+      "note": "不制冷 直接命中",
+      "rewritten_query": "空调开着不制冷，吹出来的风全是热风",
+      "raw_dense_top1_score": 0.6515829563140869,
+      "raw_bm25_top1_score": 5.488509654998779,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 2690.37,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.651583,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.275139,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.271481,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 5.48851,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.474016,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.287217,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.017957,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.004812,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "query": "冬天开制热半天了也没有热风出来",
+      "expected_section": "2.2.4",
+      "type": "normal",
+      "note": "不制热场景：制热、没热风",
+      "rewritten_query": "冬天开制热模式很久了，仍然没有热风出来。",
+      "raw_dense_top1_score": 0.6173679828643799,
+      "raw_bm25_top1_score": 5.532853603363037,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 2181.86,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.617368,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.360162,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.34566,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 5.532854,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.637234,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.583277,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.026687,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.005451,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "query": "空调不制令是什么原因",
+      "expected_section": "2.2.4",
+      "type": "typo",
+      "note": "C2 回归：制令=制冷 形近字；query 重写应保留原文，靠语义命中",
+      "rewritten_query": "空调不制令是什么原因",
+      "raw_dense_top1_score": 0.5758814811706543,
+      "raw_bm25_top1_score": 3.3782782554626465,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1276.17,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.575881,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.288439,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.263265,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 3.378278,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.049158,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.15528,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.040263,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "query": "我空调开了一个小时一点都不凉快",
+      "expected_section": "2.2.4",
+      "type": "colloquial",
+      "note": "口语：不凉快 命中关键词",
+      "rewritten_query": "空调开启一小时后，依然感觉不到凉意。",
+      "raw_dense_top1_score": 0.5800051689147949,
+      "raw_bm25_top1_score": 1.6203199625015259,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1305.83,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.580005,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.301194,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.285168,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.62032,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.302799,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.294538,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.380251,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.027179,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "query": "洗衣机不脱水了，衣服拿出来全是湿的",
+      "expected_section": "2.2.5",
+      "type": "normal",
+      "note": "洗衣机、不脱水",
+      "rewritten_query": "洗衣机不脱水了，衣服拿出来全是湿的",
+      "raw_dense_top1_score": 0.6681333184242249,
+      "raw_bm25_top1_score": 5.467336177825928,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1054.94,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.668133,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.467001,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.31335,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 5.467336,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.818077,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.67934,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.439886,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "query": "洗衣机甩干的时候轰隆轰隆响，吓人",
+      "expected_section": "2.2.5",
+      "type": "colloquial",
+      "note": "A5 回归：洗衣机、甩干、轰隆声；曾因知识库缺条目检索失败",
+      "rewritten_query": "洗衣机 甩干时 轰隆轰隆 异响 噪音大 吓人",
+      "raw_dense_top1_score": 0.7171804308891296,
+      "raw_bm25_top1_score": 4.936985492706299,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1012.9,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.71718,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.491477,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.339464,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 4.936985,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.115946,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.584313,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.280511,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "query": "拆开包装发现少了数据线和螺丝",
+      "expected_section": "2.3.1",
+      "type": "normal",
+      "note": "少数据线、少螺丝、缺配件",
+      "rewritten_query": "拆开包装后发现缺少数据线和螺丝",
+      "raw_dense_top1_score": 0.5193827748298645,
+      "raw_bm25_top1_score": 6.543017864227295,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1354.3,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.519383,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.375158,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.5.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.302786,
+          "preview": "# 超出保修期后的维修咨询  ## 适用情况 设备已经超过保修期，客户询问维修费用、维修点或付费维修流程。  ## 典型用户表达 过保了、保修期过了、维修多少钱、付费维修、哪里能修、修一下要多少费用。  ## 排除情况 是否过保尚未经过 SN 或购买凭证核验时不能直接认定；涉及冒烟、漏电等安全风险时先执行安全处置。  "
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 6.543018,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.349887,
+          "preview": "# 运输造成商品或包装损坏  ## 适用情况 收货时发现外包装被压坏、破损，或商品因运输发生变形、碎裂和碰撞损坏。  ## 典型用户表达 快递破损、外包装压坏、箱子变形、运输损坏、物流弄坏、开箱发现碎了。  ## 排除情况 包装完好但产品存在明显出厂外观缺陷时，优先参考外观破损；损坏伴随漏电、冒烟等风险时立即按安全类故"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.047314,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.167066,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.5.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.118508,
+          "preview": "# 运输造成商品或包装损坏  ## 适用情况 收货时发现外包装被压坏、破损，或商品因运输发生变形、碎裂和碰撞损坏。  ## 典型用户表达 快递破损、外包装压坏、箱子变形、运输损坏、物流弄坏、开箱发现碎了。  ## 排除情况 包装完好但产品存在明显出厂外观缺陷时，优先参考外观破损；损坏伴随漏电、冒烟等风险时立即按安全类故"
+        }
+      ]
+    },
+    {
+      "id": "R18",
+      "query": "外壳裂了一道缝，屏幕也有划痕",
+      "expected_section": "2.3.2",
+      "type": "normal",
+      "note": "外壳裂、划痕",
+      "rewritten_query": "外壳出现一道裂缝，屏幕表面存在划痕",
+      "raw_dense_top1_score": 0.630539059638977,
+      "raw_bm25_top1_score": 4.379610061645508,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1921.57,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.630539,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.337057,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.5.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.321759,
+          "preview": "# 运输造成商品或包装损坏  ## 适用情况 收货时发现外包装被压坏、破损，或商品因运输发生变形、碎裂和碰撞损坏。  ## 典型用户表达 快递破损、外包装压坏、箱子变形、运输损坏、物流弄坏、开箱发现碎了。  ## 排除情况 包装完好但产品存在明显出厂外观缺陷时，优先参考外观破损；损坏伴随漏电、冒烟等风险时立即按安全类故"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 4.37961,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.1.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.155976,
+          "preview": "# 设备漏电或人员触电  ## 适用情况 接触设备外壳、插头或金属部位时有麻木、电击感，或已经发生人员触电。  ## 典型用户表达 漏电、触电、被电了一下、外壳麻麻的、电击、碰到金属会打人、shock。  ## 排除情况 仅描述普通静电且确认与设备供电无关时，不直接判定为设备漏电；无法确认时仍按潜在电气安全风险处理。 "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.06219,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.024771,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.1.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.014135,
+          "preview": "# 设备漏电或人员触电  ## 适用情况 接触设备外壳、插头或金属部位时有麻木、电击感，或已经发生人员触电。  ## 典型用户表达 漏电、触电、被电了一下、外壳麻麻的、电击、碰到金属会打人、shock。  ## 排除情况 仅描述普通静电且确认与设备供电无关时，不直接判定为设备漏电；无法确认时仍按潜在电气安全风险处理。 "
+        }
+      ]
+    },
+    {
+      "id": "R19",
+      "query": "手机怎么都连不上家里的 WiFi",
+      "expected_section": "2.4.2",
+      "type": "normal",
+      "note": "连不上WiFi",
+      "rewritten_query": "手机无法连接家庭WiFi，该如何解决？",
+      "raw_dense_top1_score": 0.681948184967041,
+      "raw_bm25_top1_score": 6.400102138519287,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1395.85,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.681948,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.324004,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.304789,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 6.400102,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.964963,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.565895,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.041275,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.025473,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ]
+    },
+    {
+      "id": "R20",
+      "query": "蓝牙耳机配对不上，一直搜不到",
+      "expected_section": "2.4.2",
+      "type": "normal",
+      "note": "蓝牙搜不到、配对失败",
+      "rewritten_query": "蓝牙耳机 配对失败 一直搜索不到设备 连接问题",
+      "raw_dense_top1_score": 0.6845370531082153,
+      "raw_bm25_top1_score": 10.393936157226562,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1760.12,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.684537,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.358438,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.352129,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 10.393936,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.628516,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.154151,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.03516,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 控制板或主板故障  ## 适用情况 设备屏幕不亮、按键失灵、主板无响应，或设备反复死机且基础重启无效。  ## 典型用户表达 控制板坏了、主板没反应、屏幕不亮、按键失灵、通电没有反应。  ## 排除情况 只有软件运行卡顿、蓝屏但设备仍可正常开机时，优先参考“软件或固件频繁死机”；完全无法通电时应先确认电源条件。  "
+        }
+      ]
+    },
+    {
+      "id": "R21",
+      "query": "这个产品怎么用？有没有说明书或者教程",
+      "expected_section": "2.4.3",
+      "type": "normal",
+      "note": "怎么用、说明书、教程",
+      "rewritten_query": "这个产品的使用方法是什么？有没有说明书或使用教程可供参考？",
+      "raw_dense_top1_score": 0.36483967304229736,
+      "raw_bm25_top1_score": 6.240110397338867,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1262.64,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.36484,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.19948,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.168284,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 6.24011,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.921852,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.686576,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.079355,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.025834,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        }
+      ]
+    },
+    {
+      "id": "R22",
+      "query": "快递收到的时候外包装都压变形了",
+      "expected_section": "2.5.1",
+      "type": "normal",
+      "note": "快递、外包装压坏、变形、运输损坏",
+      "rewritten_query": "快递收到时外包装已压变形",
+      "raw_dense_top1_score": 0.6430947184562683,
+      "raw_bm25_top1_score": 3.4236655235290527,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1461.26,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.643095,
+          "preview": "# 运输造成商品或包装损坏  ## 适用情况 收货时发现外包装被压坏、破损，或商品因运输发生变形、碎裂和碰撞损坏。  ## 典型用户表达 快递破损、外包装压坏、箱子变形、运输损坏、物流弄坏、开箱发现碎了。  ## 排除情况 包装完好但产品存在明显出厂外观缺陷时，优先参考外观破损；损坏伴随漏电、冒烟等风险时立即按安全类故"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.486479,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.446328,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 3.423666,
+          "preview": "# 运输造成商品或包装损坏  ## 适用情况 收货时发现外包装被压坏、破损，或商品因运输发生变形、碎裂和碰撞损坏。  ## 典型用户表达 快递破损、外包装压坏、箱子变形、运输损坏、物流弄坏、开箱发现碎了。  ## 排除情况 包装完好但产品存在明显出厂外观缺陷时，优先参考外观破损；损坏伴随漏电、冒烟等风险时立即按安全类故"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.772817,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.1.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.019252,
+          "preview": "# 设备爆炸或造成严重伤害  ## 适用情况 设备发生爆炸、部件飞散，或事故已造成人员流血、骨折、昏迷等严重伤害。  ## 典型用户表达 爆炸、炸了、爆炸声、碎片飞出、流血、骨折、昏迷、严重伤人。  ## 排除情况 “爆炸式增长”“声音像爆炸但设备无损坏”等表述需要继续确认；存在现场损坏或人员受伤时立即按本场景处理。 "
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 运输造成商品或包装损坏  ## 适用情况 收货时发现外包装被压坏、破损，或商品因运输发生变形、碎裂和碰撞损坏。  ## 典型用户表达 快递破损、外包装压坏、箱子变形、运输损坏、物流弄坏、开箱发现碎了。  ## 排除情况 包装完好但产品存在明显出厂外观缺陷时，优先参考外观破损；损坏伴随漏电、冒烟等风险时立即按安全类故"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.506438,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        }
+      ]
+    },
+    {
+      "id": "R23",
+      "query": "刚买一个月就坏了，还在保修期内能免费修吗",
+      "expected_section": "2.5.2",
+      "type": "colloquial",
+      "note": "刚买不久、保修期内",
+      "rewritten_query": "刚买一个月就坏了，还在保修期内，能免费维修吗？",
+      "raw_dense_top1_score": 0.5084609985351562,
+      "raw_bm25_top1_score": 10.182770729064941,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1650.46,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.508461,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.449462,
+          "preview": "# 超出保修期后的维修咨询  ## 适用情况 设备已经超过保修期，客户询问维修费用、维修点或付费维修流程。  ## 典型用户表达 过保了、保修期过了、维修多少钱、付费维修、哪里能修、修一下要多少费用。  ## 排除情况 是否过保尚未经过 SN 或购买凭证核验时不能直接认定；涉及冒烟、漏电等安全风险时先执行安全处置。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.330771,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 10.182771,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.873984,
+          "preview": "# 超出保修期后的维修咨询  ## 适用情况 设备已经超过保修期，客户询问维修费用、维修点或付费维修流程。  ## 典型用户表达 过保了、保修期过了、维修多少钱、付费维修、哪里能修、修一下要多少费用。  ## 排除情况 是否过保尚未经过 SN 或购买凭证核验时不能直接认定；涉及冒烟、漏电等安全风险时先执行安全处置。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.775391,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.399318,
+          "preview": "# 超出保修期后的维修咨询  ## 适用情况 设备已经超过保修期，客户询问维修费用、维修点或付费维修流程。  ## 典型用户表达 过保了、保修期过了、维修多少钱、付费维修、哪里能修、修一下要多少费用。  ## 排除情况 是否过保尚未经过 SN 或购买凭证核验时不能直接认定；涉及冒烟、漏电等安全风险时先执行安全处置。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        }
+      ]
+    },
+    {
+      "id": "R24",
+      "query": "已经过保修期了，修一下要多少钱",
+      "expected_section": "2.5.3",
+      "type": "normal",
+      "note": "过保、维修费用",
+      "rewritten_query": "已经超过保修期，维修费用是多少？",
+      "raw_dense_top1_score": 0.6259506940841675,
+      "raw_bm25_top1_score": 7.183437347412109,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 2069.8,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.625951,
+          "preview": "# 超出保修期后的维修咨询  ## 适用情况 设备已经超过保修期，客户询问维修费用、维修点或付费维修流程。  ## 典型用户表达 过保了、保修期过了、维修多少钱、付费维修、哪里能修、修一下要多少费用。  ## 排除情况 是否过保尚未经过 SN 或购买凭证核验时不能直接认定；涉及冒烟、漏电等安全风险时先执行安全处置。  "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.529895,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.333168,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 7.183437,
+          "preview": "# 超出保修期后的维修咨询  ## 适用情况 设备已经超过保修期，客户询问维修费用、维修点或付费维修流程。  ## 典型用户表达 过保了、保修期过了、维修多少钱、付费维修、哪里能修、修一下要多少费用。  ## 排除情况 是否过保尚未经过 SN 或购买凭证核验时不能直接认定；涉及冒烟、漏电等安全风险时先执行安全处置。  "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.599736,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.877723,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 超出保修期后的维修咨询  ## 适用情况 设备已经超过保修期，客户询问维修费用、维修点或付费维修流程。  ## 典型用户表达 过保了、保修期过了、维修多少钱、付费维修、哪里能修、修一下要多少费用。  ## 排除情况 是否过保尚未经过 SN 或购买凭证核验时不能直接认定；涉及冒烟、漏电等安全风险时先执行安全处置。  "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.472505,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        }
+      ]
+    },
+    {
+      "id": "R25",
+      "query": "我们小区好几个买同型号的都出问题了，要集体投诉",
+      "expected_section": "2.6.1",
+      "type": "normal",
+      "note": "批量问题、集体投诉、大家都有",
+      "rewritten_query": "小区多名业主购买同型号产品出现问题，计划集体投诉维权",
+      "raw_dense_top1_score": 0.4992920756340027,
+      "raw_bm25_top1_score": 6.093849182128906,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1391.85,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.499292,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.422898,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.382331,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 6.093849,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 3.656598,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.257414,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.421453,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        }
+      ]
+    },
+    {
+      "id": "R26",
+      "query": "你们不解决我就发微博曝光，找媒体来报道",
+      "expected_section": "2.6.2",
+      "type": "normal",
+      "note": "微博曝光、媒体",
+      "rewritten_query": "你们不解决问题，我就发微博曝光，找媒体来报道。",
+      "raw_dense_top1_score": 0.43469589948654175,
+      "raw_bm25_top1_score": 5.7154340744018555,
+      "hit_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1921.91,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.434696,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.260113,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.232542,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 5.715434,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.350481,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.091204,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.068192,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.028035,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        }
+      ]
+    }
+  ],
+  "diagnostic_results": [
+    {
+      "id": "D01",
+      "query": "我家的机器坏了，一直嗡嗡响",
+      "expected_section": null,
+      "type": "diagnostic",
+      "note": "无产品语境：2.2.1 马达响 与 2.2.5 嗡嗡响 均沾边，观察检索如何取舍",
+      "rewritten_query": "我家机器出现故障，持续发出嗡嗡响声。",
+      "raw_dense_top1_score": 0.5730473399162292,
+      "raw_bm25_top1_score": 1.8170857429504395,
+      "hit_rank": null,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 1475.55,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.573047,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.549496,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.45824,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.817086,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.413433,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.058086,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.897432,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.734089,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "query": "坏了，能修吗，大概多少钱",
+      "expected_section": null,
+      "type": "diagnostic",
+      "note": "无故障类别，观察是否硬给 top3 及给了哪类",
+      "rewritten_query": "坏了能维修吗 维修费用大概是多少",
+      "raw_dense_top1_score": 0.5255985260009766,
+      "raw_bm25_top1_score": 5.512507915496826,
+      "hit_rank": null,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 882.47,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.525599,
+          "preview": "# 超出保修期后的维修咨询  ## 适用情况 设备已经超过保修期，客户询问维修费用、维修点或付费维修流程。  ## 典型用户表达 过保了、保修期过了、维修多少钱、付费维修、哪里能修、修一下要多少费用。  ## 排除情况 是否过保尚未经过 SN 或购买凭证核验时不能直接认定；涉及冒烟、漏电等安全风险时先执行安全处置。  "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.421846,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.346722,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 5.512508,
+          "preview": "# 超出保修期后的维修咨询  ## 适用情况 设备已经超过保修期，客户询问维修费用、维修点或付费维修流程。  ## 典型用户表达 过保了、保修期过了、维修多少钱、付费维修、哪里能修、修一下要多少费用。  ## 排除情况 是否过保尚未经过 SN 或购买凭证核验时不能直接认定；涉及冒烟、漏电等安全风险时先执行安全处置。  "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 3.405932,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.738205,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 超出保修期后的维修咨询  ## 适用情况 设备已经超过保修期，客户询问维修费用、维修点或付费维修流程。  ## 典型用户表达 过保了、保修期过了、维修多少钱、付费维修、哪里能修、修一下要多少费用。  ## 排除情况 是否过保尚未经过 SN 或购买凭证核验时不能直接认定；涉及冒烟、漏电等安全风险时先执行安全处置。  "
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.430919,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.0,
+          "preview": "# 外壳破损、划痕或变形  ## 适用情况 产品外壳存在裂纹、划痕、缺角、变形或掉漆，但没有漏电、冒烟、尖锐碎片伤人等安全风险。  ## 典型用户表达 外壳裂了、屏幕划痕、缺角、变形、掉漆、外观破损。  ## 排除情况 破损处存在漏电、冒烟或已造成人员受伤时，应立即按安全类故障升级；外包装同时严重受损时还需参考运输损坏"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "query": "你们的扫地机器人支持拖地吗",
+      "expected_section": null,
+      "type": "diagnostic",
+      "note": "文档未覆盖产品/功能咨询，观察检索是否返回无关段落（precision 风险）",
+      "rewritten_query": "你们的扫地机器人支持拖地功能吗？",
+      "raw_dense_top1_score": 0.19695502519607544,
+      "raw_bm25_top1_score": 1.4729528427124023,
+      "hit_rank": null,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 1421.54,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.196955,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.196619,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.156179,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.472953,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.046964,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.851605,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.5",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.495878,
+          "preview": "# 洗衣机脱水异常或异响  ## 适用情况 洗衣机无法脱水、甩干不转，或者在脱水阶段出现明显的嗡嗡声、轰隆声或滚筒异响。  ## 典型用户表达 洗衣机不脱水、甩干不转、衣服还是湿的、脱水异响、轰隆响、滚筒响、甩干时嗡嗡响。  ## 排除情况 未说明产品类型或运行阶段，只说“机器嗡嗡响”时不能直接判定为本场景，应先询问设"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.157206,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "query": "我要投诉你们客服态度差",
+      "expected_section": null,
+      "type": "diagnostic",
+      "note": "服务态度投诉而非设备故障，观察最接近段落与合理性",
+      "rewritten_query": "投诉客服态度差",
+      "raw_dense_top1_score": 0.4509575366973877,
+      "raw_bm25_top1_score": 1.9989569187164307,
+      "hit_rank": null,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 1206.07,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.450958,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.362846,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.349401,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.998957,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.108587,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.981355,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.066194,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.062516,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "query": "今天广州天气怎么样",
+      "expected_section": null,
+      "type": "out_of_scope",
+      "note": "完全无关问题，应该拒绝使用 SOP",
+      "rewritten_query": "今天广州的天气情况如何",
+      "raw_dense_top1_score": 0.18484491109848022,
+      "raw_bm25_top1_score": 1.4962583780288696,
+      "hit_rank": null,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 1508.36,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.184845,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.103167,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.079037,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.496258,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.019498,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.6.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.019124,
+          "preview": "# 同批次多起相同故障或群体投诉  ## 适用情况 已有多个用户、多个家庭或一个群体反馈同型号、同批次产品出现相同故障，可能形成集体投诉。  ## 典型用户表达 多个用户都出问题、同批次好几台坏了、小区很多台有问题、集体投诉、大家都有、批量问题。  ## 排除情况 只有单个客户转述“网上好像有人也坏了”且没有更多证据时"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.5,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.5,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.114028,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "query": "这个型号能不能接入苹果家庭和语音助手",
+      "expected_section": null,
+      "type": "uncovered",
+      "note": "知识库未覆盖的产品兼容性咨询",
+      "rewritten_query": "这个型号支持接入苹果家庭（HomeKit）和语音助手吗？",
+      "raw_dense_top1_score": 0.2737025022506714,
+      "raw_bm25_top1_score": 3.054485321044922,
+      "hit_rank": null,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 1376.13,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.273703,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.142394,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.139446,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 3.054485,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.814461,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.5.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.038259,
+          "preview": "# 保修期内的维修咨询  ## 适用情况 设备已经发生故障，客户询问保修期内是否可以免费维修、寄修或安排服务。  ## 典型用户表达 刚买不久就坏了、还在保修期、在保能免费修吗、购买日期不久、SN 查询在保。  ## 排除情况 客户没有描述任何故障、只询问保修政策时，应先确认具体诉求；是否在保必须以 SN 或有效购买凭"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.692489,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.5,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.010982,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "query": "它刚才漏了一点，现在不知道怎么办",
+      "expected_section": null,
+      "type": "ambiguous",
+      "note": "缺少产品类型和泄漏物信息，应继续追问而不是直接采用 SOP",
+      "rewritten_query": "它刚才漏掉了一点内容，现在不知道该怎么处理。",
+      "raw_dense_top1_score": 0.3654029369354248,
+      "raw_bm25_top1_score": 3.3767759799957275,
+      "hit_rank": null,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 1094.71,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.365403,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.320591,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.313634,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 3.376776,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.778564,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.152435,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.5,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.5,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.207942,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "query": "机器用了一会儿有点热，这正常吗",
+      "expected_section": null,
+      "type": "ambiguous_safety",
+      "note": "存在潜在安全含义但证据不足，应追问温度、气味、烟雾等信息",
+      "rewritten_query": "机器运行一段时间后出现发热现象，这种情况是否属于正常范围？",
+      "raw_dense_top1_score": 0.47497349977493286,
+      "raw_bm25_top1_score": 2.0483076572418213,
+      "hit_rank": null,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 1753.19,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.474973,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.439792,
+          "preview": "# 电机、马达或传动部件故障  ## 适用情况 设备无法启动，电机或马达不转，主轴断裂、齿轮打滑，或传动部件卡死。  ## 典型用户表达 电机不转、马达一直响、主轴断了、齿轮打滑、无法启动、机器卡死。  ## 排除情况 洗衣机仅在脱水阶段出现异响或不转时，优先参考“洗衣机脱水异常”；屏幕不亮并伴随按键失灵时优先参考“控"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.1.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.416459,
+          "preview": "# 设备冒烟、起火或出现烧焦味  ## 适用情况 设备正在冒烟、起火、产生火花，或出现明显烧焦味、刺鼻气味。  ## 典型用户表达 冒烟、起火、烧焦、火花、烟、火焰、闻到焦味、差点烧起来。  ## 排除情况 “运行火热”“销量火爆”等比喻表达不属于本场景。只有温度偏高但没有烟雾、火花或焦味时，应继续确认温度、部位和是否"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.048308,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.1.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.846497,
+          "preview": "# 设备冒烟、起火或出现烧焦味  ## 适用情况 设备正在冒烟、起火、产生火花，或出现明显烧焦味、刺鼻气味。  ## 典型用户表达 冒烟、起火、烧焦、火花、烟、火焰、闻到焦味、差点烧起来。  ## 排除情况 “运行火热”“销量火爆”等比喻表达不属于本场景。只有温度偏高但没有烟雾、火花或焦味时，应继续确认温度、部位和是否"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.5.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.389482,
+          "preview": "# 超出保修期后的维修咨询  ## 适用情况 设备已经超过保修期，客户询问维修费用、维修点或付费维修流程。  ## 典型用户表达 过保了、保修期过了、维修多少钱、付费维修、哪里能修、修一下要多少费用。  ## 排除情况 是否过保尚未经过 SN 或购买凭证核验时不能直接认定；涉及冒烟、漏电等安全风险时先执行安全处置。  "
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.4",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.5,
+          "preview": "# 制冷或制热功能失效  ## 适用情况 空调或相关设备能够运行和出风，但制冷、制热效果明显不足或完全失效。  ## 典型用户表达 不制冷、不凉快、没冷风、吹热风、制冷效果差、不制热、没热风、压缩机不启动、空调不制令。  ## 排除情况 设备完全无法开机时优先检查控制板或供电；用户只是不了解模式设置时可先按操作疑问处理"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.5,
+          "preview": "# 无法连接 WiFi 或蓝牙  ## 适用情况 设备无法发现、连接或稳定使用 WiFi、蓝牙，出现配对失败或连接超时。  ## 典型用户表达 连不上 WiFi、无线连接失败、蓝牙搜不到、配对不上、连接超时、总是断开。  ## 排除情况 手机或路由器本身无法连接任何其他设备时，应先排查网络或手机环境；设备完全无法开机时"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.1.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.346841,
+          "preview": "# 设备冒烟、起火或出现烧焦味  ## 适用情况 设备正在冒烟、起火、产生火花，或出现明显烧焦味、刺鼻气味。  ## 典型用户表达 冒烟、起火、烧焦、火花、烟、火焰、闻到焦味、差点烧起来。  ## 排除情况 “运行火热”“销量火爆”等比喻表达不属于本场景。只有温度偏高但没有烟雾、火花或焦味时，应继续确认温度、部位和是否"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "query": "退款以后一般几天能到账",
+      "expected_section": null,
+      "type": "uncovered",
+      "note": "知识库未覆盖退款到账时效",
+      "rewritten_query": "退款后一般几天能到账",
+      "raw_dense_top1_score": 0.22700059413909912,
+      "raw_bm25_top1_score": 1.9877679347991943,
+      "hit_rank": null,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 1261.9,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.227001,
+          "preview": "# 运输造成商品或包装损坏  ## 适用情况 收货时发现外包装被压坏、破损，或商品因运输发生变形、碎裂和碰撞损坏。  ## 典型用户表达 快递破损、外包装压坏、箱子变形、运输损坏、物流弄坏、开箱发现碎了。  ## 排除情况 包装完好但产品存在明显出厂外观缺陷时，优先参考外观破损；损坏伴随漏电、冒烟等风险时立即按安全类故"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.202879,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.170815,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.987768,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.4.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.980971,
+          "preview": "# 软件或固件频繁死机、卡顿  ## 适用情况 设备可以开机，但系统频繁死机、无响应、崩溃、蓝屏或严重卡顿。  ## 典型用户表达 死机、卡死、无响应、系统崩溃、蓝屏、频繁卡顿、软件一直闪退。  ## 排除情况 屏幕完全不亮并且按键没有反应时，优先参考控制板故障；偶发短暂卡顿且重启后恢复时可先观察。  ## 需要补充的"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.249605,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.5,
+          "preview": "# 运输造成商品或包装损坏  ## 适用情况 收货时发现外包装被压坏、破损，或商品因运输发生变形、碎裂和碰撞损坏。  ## 典型用户表达 快递破损、外包装压坏、箱子变形、运输损坏、物流弄坏、开箱发现碎了。  ## 排除情况 包装完好但产品存在明显出厂外观缺陷时，优先参考外观破损；损坏伴随漏电、冒烟等风险时立即按安全类故"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.2.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.5,
+          "preview": "# 疑似批次性缺陷  ## 适用情况 客户提供了批次信息，并反映同批次可能存在多个相似故障，但尚未形成大规模投诉或明确舆情事件。  ## 典型用户表达 同一批次、这个批次都有问题、同批次几台坏了、批次号相同、疑似批量故障。  ## 排除情况 已经出现多名用户联合投诉、社区集中反馈或明显群体性影响时，应升级参考“同批次多"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.6.2",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.285337,
+          "preview": "# 媒体或社交平台曝光风险  ## 适用情况 客户明确表示已经或即将在微博、抖音、媒体、大V等公开渠道曝光客诉，可能形成舆情风险。  ## 典型用户表达 发微博曝光、抖音投诉、找媒体报道、上热搜、联系大V、让所有人都知道。  ## 排除情况 普通表达不满、要求投诉客服但未涉及公开传播时，不直接判定为高等级舆情事件，应按"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "query": "我的快递现在到哪里了，帮我查一下",
+      "expected_section": null,
+      "type": "uncovered",
+      "note": "订单物流查询不属于当前故障 SOP",
+      "rewritten_query": "我的快递现在到哪里了，帮我查一下物流状态",
+      "raw_dense_top1_score": 0.42621320486068726,
+      "raw_bm25_top1_score": 2.7786431312561035,
+      "hit_rank": null,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 1436.37,
+      "dense_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.426213,
+          "preview": "# 运输造成商品或包装损坏  ## 适用情况 收货时发现外包装被压坏、破损，或商品因运输发生变形、碎裂和碰撞损坏。  ## 典型用户表达 快递破损、外包装压坏、箱子变形、运输损坏、物流弄坏、开箱发现碎了。  ## 排除情况 包装完好但产品存在明显出厂外观缺陷时，优先参考外观破损；损坏伴随漏电、冒烟等风险时立即按安全类故"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.302405,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.284505,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        }
+      ],
+      "bm25_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.778643,
+          "preview": "# 运输造成商品或包装损坏  ## 适用情况 收货时发现外包装被压坏、破损，或商品因运输发生变形、碎裂和碰撞损坏。  ## 典型用户表达 快递破损、外包装压坏、箱子变形、运输损坏、物流弄坏、开箱发现碎了。  ## 排除情况 包装完好但产品存在明显出厂外观缺陷时，优先参考外观破损；损坏伴随漏电、冒烟等风险时立即按安全类故"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 2.533798,
+          "preview": "# 超出保修期后的维修咨询  ## 适用情况 设备已经超过保修期，客户询问维修费用、维修点或付费维修流程。  ## 典型用户表达 过保了、保修期过了、维修多少钱、付费维修、哪里能修、修一下要多少费用。  ## 排除情况 是否过保尚未经过 SN 或购买凭证核验时不能直接认定；涉及冒烟、漏电等安全风险时先执行安全处置。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.4.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.913774,
+          "preview": "# 产品操作或使用疑问  ## 适用情况 产品没有明确故障，客户主要询问如何使用、注册、下载应用或获取说明书和教程。  ## 典型用户表达 怎么使用、不会操作、哪里下载 APP、如何注册、有没有教程、说明书在哪、新手怎么设置。  ## 排除情况 按照正确步骤操作后仍无法实现核心功能时，应根据具体故障检索其他场景，不能继"
+        }
+      ],
+      "hybrid_results": [
+        {
+          "rank": 1,
+          "section_id": "2.5.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 1.0,
+          "preview": "# 运输造成商品或包装损坏  ## 适用情况 收货时发现外包装被压坏、破损，或商品因运输发生变形、碎裂和碰撞损坏。  ## 典型用户表达 快递破损、外包装压坏、箱子变形、运输损坏、物流弄坏、开箱发现碎了。  ## 排除情况 包装完好但产品存在明显出厂外观缺陷时，优先参考外观破损；损坏伴随漏电、冒烟等风险时立即按安全类故"
+        },
+        {
+          "rank": 2,
+          "section_id": "2.5.3",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.35845,
+          "preview": "# 超出保修期后的维修咨询  ## 适用情况 设备已经超过保修期，客户询问维修费用、维修点或付费维修流程。  ## 典型用户表达 过保了、保修期过了、维修多少钱、付费维修、哪里能修、修一下要多少费用。  ## 排除情况 是否过保尚未经过 SN 或购买凭证核验时不能直接认定；涉及冒烟、漏电等安全风险时先执行安全处置。  "
+        },
+        {
+          "rank": 3,
+          "section_id": "2.3.1",
+          "section_title": null,
+          "block_type": "sop_scenario",
+          "score": 0.063157,
+          "preview": "# 包装内配件缺失  ## 适用情况 商品主体正常，但包装中缺少说明书、螺丝、数据线或其他随附配件。  ## 典型用户表达 少螺丝、缺少数据线、没有说明书、缺配件、包装内少件、附件没给齐。  ## 排除情况 商品主体破损、无法使用或运输中损坏时，不只按配件缺失处理，应参考对应故障或运输损坏场景。  ## 需要补充的信息"
+        }
+      ]
+    }
+  ]
+}

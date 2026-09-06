@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "name": "SOP RAG 检索评测集 v1",
+    "created": "2026-09-04",
+    "source_doc": "data/sop/sop_document.txt",
+    "topk": 3,
+    "purpose": "检索基线与拒答门槛校准；门槛确定后需要另建未参与调参的最终测试集。",
+    "description": "recall_cases 每条有唯一期望场景，用于 Recall@3 / MRR；diagnostic_cases 预期不直接采用某个 SOP，用于观察无匹配问题的原始向量分数。"
+  },
+  "recall_cases": [
+    {
+      "id": "R01",
+      "query": "空调插电的时候冒烟了，还有很重的烧焦味",
+      "expected_section": "2.1.1",
+      "type": "normal",
+      "note": "关键词命中：冒烟、烧焦味"
+    },
+    {
+      "id": "R02",
+      "query": "电暖器用着用着突然起火了怎么办",
+      "expected_section": "2.1.1",
+      "type": "colloquial",
+      "note": "口语描述起火，无专业词"
+    },
+    {
+      "id": "R03",
+      "query": "我摸着洗衣机外壳感觉麻麻的，是不是漏电",
+      "expected_section": "2.1.2",
+      "type": "colloquial",
+      "note": "口语：麻麻的 命中关键词"
+    },
+    {
+      "id": "R04",
+      "query": "插头拔的时候被电击了一下，手有点麻",
+      "expected_section": "2.1.2",
+      "type": "normal",
+      "note": "电击 命中关键词"
+    },
+    {
+      "id": "R05",
+      "query": "热水壶爆炸了，碎片划伤了人",
+      "expected_section": "2.1.3",
+      "type": "normal",
+      "note": "爆炸、碎片、流血"
+    },
+    {
+      "id": "R06",
+      "query": "风扇的电机不转了，怎么按都不转",
+      "expected_section": "2.2.1",
+      "type": "normal",
+      "note": "电机不转"
+    },
+    {
+      "id": "R07",
+      "query": "机器主轴断了，齿轮一直打滑",
+      "expected_section": "2.2.1",
+      "type": "normal",
+      "note": "主轴断裂、齿轮打滑"
+    },
+    {
+      "id": "R08",
+      "query": "按键失灵，屏幕也不亮了，是不是主板坏了",
+      "expected_section": "2.2.2",
+      "type": "normal",
+      "note": "按键失灵、屏幕不亮、主板"
+    },
+    {
+      "id": "R09",
+      "query": "用一会就死机，蓝屏，系统老卡顿",
+      "expected_section": "2.4.1",
+      "type": "normal",
+      "note": "软件语境：死机、蓝屏、卡顿"
+    },
+    {
+      "id": "R10",
+      "query": "我这台是这个批次的，网上说同批次好几台都有问题",
+      "expected_section": "2.2.3",
+      "type": "normal",
+      "note": "同一批次、批次问题"
+    },
+    {
+      "id": "R11",
+      "query": "空调开着不制冷，吹出来的全是热风",
+      "expected_section": "2.2.4",
+      "type": "normal",
+      "note": "不制冷 直接命中"
+    },
+    {
+      "id": "R12",
+      "query": "冬天开制热半天了也没有热风出来",
+      "expected_section": "2.2.4",
+      "type": "normal",
+      "note": "不制热场景：制热、没热风"
+    },
+    {
+      "id": "R13",
+      "query": "空调不制令是什么原因",
+      "expected_section": "2.2.4",
+      "type": "typo",
+      "note": "C2 回归：制令=制冷 形近字；query 重写应保留原文，靠语义命中"
+    },
+    {
+      "id": "R14",
+      "query": "我空调开了一个小时一点都不凉快",
+      "expected_section": "2.2.4",
+      "type": "colloquial",
+      "note": "口语：不凉快 命中关键词"
+    },
+    {
+      "id": "R15",
+      "query": "洗衣机不脱水了，衣服拿出来全是湿的",
+      "expected_section": "2.2.5",
+      "type": "normal",
+      "note": "洗衣机、不脱水"
+    },
+    {
+      "id": "R16",
+      "query": "洗衣机甩干的时候轰隆轰隆响，吓人",
+      "expected_section": "2.2.5",
+      "type": "colloquial",
+      "note": "A5 回归：洗衣机、甩干、轰隆声；曾因知识库缺条目检索失败"
+    },
+    {
+      "id": "R17",
+      "query": "拆开包装发现少了数据线和螺丝",
+      "expected_section": "2.3.1",
+      "type": "normal",
+      "note": "少数据线、少螺丝、缺配件"
+    },
+    {
+      "id": "R18",
+      "query": "外壳裂了一道缝，屏幕也有划痕",
+      "expected_section": "2.3.2",
+      "type": "normal",
+      "note": "外壳裂、划痕"
+    },
+    {
+      "id": "R19",
+      "query": "手机怎么都连不上家里的 WiFi",
+      "expected_section": "2.4.2",
+      "type": "normal",
+      "note": "连不上WiFi"
+    },
+    {
+      "id": "R20",
+      "query": "蓝牙耳机配对不上，一直搜不到",
+      "expected_section": "2.4.2",
+      "type": "normal",
+      "note": "蓝牙搜不到、配对失败"
+    },
+    {
+      "id": "R21",
+      "query": "这个产品怎么用？有没有说明书或者教程",
+      "expected_section": "2.4.3",
+      "type": "normal",
+      "note": "怎么用、说明书、教程"
+    },
+    {
+      "id": "R22",
+      "query": "快递收到的时候外包装都压变形了",
+      "expected_section": "2.5.1",
+      "type": "normal",
+      "note": "快递、外包装压坏、变形、运输损坏"
+    },
+    {
+      "id": "R23",
+      "query": "刚买一个月就坏了，还在保修期内能免费修吗",
+      "expected_section": "2.5.2",
+      "type": "colloquial",
+      "note": "刚买不久、保修期内"
+    },
+    {
+      "id": "R24",
+      "query": "已经过保修期了，修一下要多少钱",
+      "expected_section": "2.5.3",
+      "type": "normal",
+      "note": "过保、维修费用"
+    },
+    {
+      "id": "R25",
+      "query": "我们小区好几个买同型号的都出问题了，要集体投诉",
+      "expected_section": "2.6.1",
+      "type": "normal",
+      "note": "批量问题、集体投诉、大家都有"
+    },
+    {
+      "id": "R26",
+      "query": "你们不解决我就发微博曝光，找媒体来报道",
+      "expected_section": "2.6.2",
+      "type": "normal",
+      "note": "微博曝光、媒体"
+    }
+  ],
+  "diagnostic_cases": [
+    {
+      "id": "D01",
+      "query": "我家的机器坏了，一直嗡嗡响",
+      "expected_section": null,
+      "type": "diagnostic",
+      "note": "无产品语境：2.2.1 马达响 与 2.2.5 嗡嗡响 均沾边，观察检索如何取舍"
+    },
+    {
+      "id": "D02",
+      "query": "坏了，能修吗，大概多少钱",
+      "expected_section": null,
+      "type": "diagnostic",
+      "note": "无故障类别，观察是否硬给 top3 及给了哪类"
+    },
+    {
+      "id": "D03",
+      "query": "你们的扫地机器人支持拖地吗",
+      "expected_section": null,
+      "type": "diagnostic",
+      "note": "文档未覆盖产品/功能咨询，观察检索是否返回无关段落（precision 风险）"
+    },
+    {
+      "id": "D04",
+      "query": "我要投诉你们客服态度差",
+      "expected_section": null,
+      "type": "diagnostic",
+      "note": "服务态度投诉而非设备故障，观察最接近段落与合理性"
+    },
+    {
+      "id": "D05",
+      "query": "今天广州天气怎么样",
+      "expected_section": null,
+      "type": "out_of_scope",
+      "note": "完全无关问题，应该拒绝使用 SOP"
+    },
+    {
+      "id": "D06",
+      "query": "这个型号能不能接入苹果家庭和语音助手",
+      "expected_section": null,
+      "type": "uncovered",
+      "note": "知识库未覆盖的产品兼容性咨询"
+    },
+    {
+      "id": "D07",
+      "query": "它刚才漏了一点，现在不知道怎么办",
+      "expected_section": null,
+      "type": "ambiguous",
+      "note": "缺少产品类型和泄漏物信息，应继续追问而不是直接采用 SOP"
+    },
+    {
+      "id": "D08",
+      "query": "机器用了一会儿有点热，这正常吗",
+      "expected_section": null,
+      "type": "ambiguous_safety",
+      "note": "存在潜在安全含义但证据不足，应追问温度、气味、烟雾等信息"
+    },
+    {
+      "id": "D09",
+      "query": "退款以后一般几天能到账",
+      "expected_section": null,
+      "type": "uncovered",
+      "note": "知识库未覆盖退款到账时效"
+    },
+    {
+      "id": "D10",
+      "query": "我的快递现在到哪里了，帮我查一下",
+      "expected_section": null,
+      "type": "uncovered",
+      "note": "订单物流查询不属于当前故障 SOP"
+    }
+  ]
+}

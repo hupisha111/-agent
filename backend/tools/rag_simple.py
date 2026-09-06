@@ -1,13 +1,11 @@
-from typing import List, Tuple
+from typing import Callable, List, Optional, Tuple
 from pathlib import Path
 import bm25s
 import jieba
 import logging
 from langchain.chat_models import init_chat_model
-from langchain_community.document_loaders import TextLoader
 from langchain_core.documents import Document
 from langchain_core.tools import tool
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 from backend.config import DASHSCOPE_API_KEY
 from langchain_chroma import Chroma
 from langchain_community.embeddings import DashScopeEmbeddings
@@ -17,26 +15,95 @@ from backend.config import LLM_API_KEY, LLM_BASE_URL, LLM_MODEL_NAME
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 logger = logging.getLogger(__name__)
 
-#现在我要把rag模块改成闭包函数
-def make_rag(file_path: str = str(BASE_DIR/"data/sop/sop_document.txt"),
-             persist_directory: str = str(BASE_DIR/"data/sop_db"),
-             collection_name: str = "sop_knowledge"):
-    #加载文本
-    loader = TextLoader(file_path, encoding="utf-8")
-    documents = loader.load()
+REQUIRED_SCENARIO_METADATA = {
+    "section_id",
+    "category",
+    "urgency",
+    "route",
+    "issue_category",
+    "product_types",
+}
 
-    # print(f"加载了{len(documents)}个文档")
-    # print(f"内容为{documents[0].page_content}")
-    # print(f"元数据为{documents[0].metadata}")
+# 基于 data/sop/rag_eval_cases.json 的首轮校准值。
+# Dense 与 BM25 分数量纲不同，分别过滤后取候选并集。
+DENSE_SCORE_THRESHOLD = 0.43
+BM25_SCORE_THRESHOLD = 3.00
 
-    #切割文档
-    recursive_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=500,#TODO chunk_size和overlap的大小有待优化和商议
-        chunk_overlap=50,
-        separators=["\n\n", "\n", "。"]  # 优先级从高到低
-    )
 
-    chunks = recursive_splitter.split_documents(documents)
+def _parse_markdown_scenario(path: Path) -> Document:
+    """读取单个场景 Markdown；front matter 作为 metadata，正文作为检索内容。"""
+    text = path.read_text(encoding="utf-8").lstrip("\ufeff")
+    parts = text.split("---", 2)
+    if len(parts) != 3 or parts[0].strip():
+        raise ValueError(f"SOP 场景文件缺少 front matter: {path}")
+
+    raw_metadata, content = parts[1], parts[2].strip()
+    metadata = {"source": str(path), "block_type": "sop_scenario"}
+    for line in raw_metadata.splitlines():
+        if not line.strip():
+            continue
+        key, separator, value = line.partition(":")
+        if not separator:
+            raise ValueError(f"SOP metadata 格式错误: {path} -> {line}")
+        metadata[key.strip()] = value.strip().strip('"').strip("'")
+
+    missing = REQUIRED_SCENARIO_METADATA - metadata.keys()
+    if missing:
+        raise ValueError(f"SOP 场景文件缺少 metadata {sorted(missing)}: {path}")
+    if not content:
+        raise ValueError(f"SOP 场景文件正文为空: {path}")
+
+    metadata.update({"chunk_index": 0, "chunk_count": 1})
+    return Document(page_content=content, metadata=metadata)
+
+
+def load_sop_scenarios(directory: str) -> List[Document]:
+    """加载场景目录；一个 Markdown 文件对应一个完整检索 chunk。"""
+    scenario_directory = Path(directory)
+    if not scenario_directory.is_dir():
+        raise ValueError(f"SOP 场景目录不存在: {scenario_directory}")
+
+    paths = sorted(scenario_directory.glob("*.md"))
+    if not paths:
+        raise ValueError(f"SOP 场景目录中没有 Markdown 文件: {scenario_directory}")
+
+    documents = [_parse_markdown_scenario(path) for path in paths]
+    section_ids = [document.metadata["section_id"] for document in documents]
+    if len(section_ids) != len(set(section_ids)):
+        raise ValueError("SOP 场景 section_id 存在重复")
+    return documents
+
+def _min_max_normalize(
+        results: List[Tuple[Document, float]],
+) -> List[Tuple[Document, float]]:
+    if not results:
+        return []
+    scores = [score for _, score in results]
+    min_score = min(scores)
+    max_score = max(scores)
+    if min_score == max_score:
+        normalized_scores = [0.5 for _ in scores]
+    else:
+        normalized_scores = [
+            (score - min_score) / (max_score - min_score)
+            for score in scores
+        ]
+    return [
+        (document, score)
+        for (document, _), score in zip(results, normalized_scores)
+    ]
+
+
+def make_rag_engine(
+        file_path: str = str(BASE_DIR/"data/sop/scenarios"),
+        persist_directory: Optional[str] = str(BASE_DIR/"data/sop_db"),
+        collection_name: str = "sop_knowledge_cosine_v1",
+        dense_threshold: Optional[float] = DENSE_SCORE_THRESHOLD,
+        bm25_threshold: Optional[float] = BM25_SCORE_THRESHOLD,
+) -> Callable[[str], dict]:
+    """构建混合检索引擎，并暴露评测所需的原始与融合结果。"""
+    # 一个场景文件就是一个完整 chunk，不跨场景做字符切分或 overlap。
+    chunks = load_sop_scenarios(file_path)
 
     #向量化
     dashscope_embeddings = DashScopeEmbeddings(
@@ -48,8 +115,10 @@ def make_rag(file_path: str = str(BASE_DIR/"data/sop/sop_document.txt"),
     vectordb = Chroma.from_documents(
         documents=chunks,
         embedding=dashscope_embeddings,
+        ids=[chunk.metadata["section_id"] for chunk in chunks],
         persist_directory=persist_directory,
-        collection_name=collection_name
+        collection_name=collection_name,
+        collection_configuration={"hnsw": {"space": "cosine"}},
     )
 
     #检索方案:query重写,现在已有vectordb,query重写还要有对应模型.
@@ -59,6 +128,7 @@ def make_rag(file_path: str = str(BASE_DIR/"data/sop/sop_document.txt"),
         model_provider="openai",
         api_key=LLM_API_KEY,
         base_url=LLM_BASE_URL,
+        temperature=0,
     )
     prompt_template = """
     你的任务是把用户问题(query)改写成更适合用来转变为向量和进行语义匹配的形式,
@@ -93,63 +163,50 @@ def make_rag(file_path: str = str(BASE_DIR/"data/sop/sop_document.txt"),
     retriever = bm25s.BM25(corpus=corpus)
     retriever.index(corpus_tokens)
 
-    logger.info("rag初始化完成")
-
-    @tool
-    def retrieve(query: str) -> List[Tuple[Document, float]]:
-        """检索售后SOP知识库，返回与用户问题最相关的3条处置方案。
-
-        Args:
-            query: 经过优化的用户问题文本，用于语义+关键词混合检索
-
-        Returns:
-            包含3个元组的列表，每个元组为 (Document, 相关性分数)
-        """
-
+    def retrieve_with_details(query: str) -> dict:
         rewrite_prompt = prompt_template.format(query=query)
         response = rewrite_model.invoke(rewrite_prompt)#model.invoke只接收一个入参,所以把query放到rewrite_prompt里面
         rewrite_query = response.content
 
         #混合检索
         #1.稠密检索
-        vector_results = vectordb.similarity_search_with_relevance_scores(rewrite_query, k=3)
-        for doc, score in vector_results:
-            print(doc.model_dump_json(indent=2))
-            print(f"=========score: {score}============")
+        raw_vector_results = vectordb.similarity_search_with_relevance_scores(
+            rewrite_query,
+            k=3,
+        )
 
         #2.稀疏检索,需要原始文档,分词器,bm25.
 
 
 
         #检索
-        query_tokens = jieba.lcut(rewrite_query)
+        # 稀疏检索保留用户原词，避免 LLM 改写导致关键词和 BM25 分数漂移。
+        query_tokens = jieba.lcut(query)
         results, scores = retriever.retrieve([query_tokens], k=3)#results,scores都是n(n取决于[query_tokens]的个数)维数组
         docs = results[0]
         scores = scores[0]
 
         #拼接得到bm25_results,首先是列表[],列表里边的单位是(docs[i], float(scores[i])),再用i for循环取呗
-        bm25_results = [(docs[i], float(scores[i])) for i in range(len(docs))]
+        raw_bm25_results = [
+            (docs[i], float(scores[i]))
+            for i in range(len(docs))
+        ]
+
+        # 两路分数使用各自的绝对门槛；任一路达标的候选都可进入融合阶段。
+        vector_candidates = [
+            (doc, score) for doc, score in raw_vector_results
+            if dense_threshold is None or score >= dense_threshold
+        ]
+        bm25_candidates = [
+            (doc, score) for doc, score in raw_bm25_results
+            if bm25_threshold is None or score >= bm25_threshold
+        ]
 
         #接下来是加权求和,已得vectordb_results和bm25_results(数据结构都是List[Tuple(document,score)])
         #思路是先用min-max对二者score统一,然后是加权求和,
         #先取出scores,用到元组解包
-        vector_scores = [s for _, s in vector_results]
-        min_val= min(vector_scores)
-        max_val= max(vector_scores)
-        if min_val == max_val:
-            vector_scores = [0.5 for _ in vector_scores]
-        else:
-            vector_scores = [(x - min_val) / (max_val - min_val) for x in vector_scores]
-        vector_results= [(doc,score) for (doc,_), score in zip(vector_results, vector_scores)]
-
-        bm25_scores = [s for _, s in bm25_results]
-        min_val= min(bm25_scores)
-        max_val= max(bm25_scores)
-        if min_val == max_val:
-            bm25_scores = [0.5 for _ in bm25_scores]
-        else:
-            bm25_scores = [(x - min_val) / (max_val - min_val) for x in bm25_scores]
-        bm25_results= [(doc,score) for (doc,_), score in zip(bm25_results, bm25_scores)]
+        vector_results = _min_max_normalize(vector_candidates)
+        bm25_results = _min_max_normalize(bm25_candidates)
 
         #加权求和融合
         fused_scores = {}
@@ -165,7 +222,42 @@ def make_rag(file_path: str = str(BASE_DIR/"data/sop/sop_document.txt"),
         sorted_content = sorted(fused_scores, key=fused_scores.get, reverse=True)[:3]
         results = [(docs[content], fused_scores[content]) for content in sorted_content]
 
-        return results
+        return {
+            "original_query": query,
+            "rewritten_query": rewrite_query,
+            "raw_vector_results": raw_vector_results,
+            "raw_bm25_results": raw_bm25_results,
+            "filtered_vector_results": vector_candidates,
+            "filtered_bm25_results": bm25_candidates,
+            "retrieval_found": bool(results),
+            "results": results,
+        }
+
+    logger.info("rag初始化完成")
+    return retrieve_with_details
+
+
+#现在我要把rag模块改成闭包函数
+def make_rag(file_path: str = str(BASE_DIR/"data/sop/scenarios"),
+             persist_directory: Optional[str] = str(BASE_DIR/"data/sop_db"),
+             collection_name: str = "sop_knowledge_cosine_v1"):
+    retrieve_with_details = make_rag_engine(
+        file_path=file_path,
+        persist_directory=persist_directory,
+        collection_name=collection_name,
+    )
+
+    @tool
+    def retrieve(query: str) -> List[Tuple[Document, float]]:
+        """检索售后SOP知识库，返回达到可信门槛的最多3条处置方案；空列表表示应追问或转人工。
+
+        Args:
+            query: 用户对产品问题或客诉场景的描述
+
+        Returns:
+            包含3个元组的列表，每个元组为 (Document, 相关性分数)
+        """
+        return retrieve_with_details(query)["results"]
 
     return retrieve
 

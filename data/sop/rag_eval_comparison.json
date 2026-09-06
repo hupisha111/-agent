@@ -1,0 +1,38 @@
+{
+  "evaluation_date": "2026-09-06",
+  "dataset": {
+    "sop_documents": 18,
+    "positive_queries": 26,
+    "diagnostic_queries": 10,
+    "total_queries": 36
+  },
+  "baseline": {
+    "dense_threshold": null,
+    "bm25_threshold": null,
+    "hybrid_recall_at_1": 0.9231,
+    "hybrid_recall_at_3": 1.0,
+    "hybrid_mrr": 0.9615,
+    "diagnostic_rejection_rate": 0.0,
+    "average_returned_candidates": 3.0,
+    "safety_false_rejections": 0
+  },
+  "optimized": {
+    "dense_threshold": 0.43,
+    "bm25_threshold": 3.0,
+    "hybrid_recall_at_1": 0.9231,
+    "hybrid_recall_at_3": 1.0,
+    "hybrid_mrr": 0.9615,
+    "diagnostic_rejection_rate": 0.6,
+    "average_returned_candidates": 1.36,
+    "candidate_count_reduction_rate": 0.547,
+    "safety_false_rejections": 0
+  },
+  "rejected_diagnostic_ids": ["D03", "D05", "D06", "D07", "D09", "D10"],
+  "accepted_diagnostic_ids": ["D01", "D02", "D04", "D08"],
+  "notes": [
+    "Dense 使用 LLM 改写后的查询与余弦相关度，BM25 使用用户原始查询。",
+    "两路候选分别通过各自门槛后取并集，再执行原有 0.5/0.5 Min-Max 融合。",
+    "延迟受远程 LLM 与网络波动影响，不归因于门槛过滤。",
+    "当前门槛由本评测集校准，仍需使用独立留出集验证泛化能力。"
+  ]
+}
