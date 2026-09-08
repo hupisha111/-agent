@@ -1,7 +1,10 @@
+import asyncio
+
 from langgraph.graph.message import add_messages
 from typing import Annotated, TypedDict, List
 from langchain_core.messages import BaseMessage ,SystemMessage, HumanMessage, ToolMessage, AIMessage
 from langgraph.graph import StateGraph, START, END
+from backend.perf_metrics import log_duration, start_timer
 
 prompt = """你是客诉处理智能体。你的回复必须专业、礼貌、有同理心。遇到安全隐患问题，安全警告必须置于回复开头。你的任务是接收,理解和分析客户发来的信息，收集关键证据和有用的信息，基于客观业务影响进行硬性定级，摈弃主观情绪判断,最终生成标准工单并给出专业回复。以下是一些务必遵循的准则:
 1.如果遇到与客户诉求,需求和业务无关的信息,请礼貌提醒客户咨询与业务有关内容
@@ -17,40 +20,93 @@ class MessageState(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
 
 def make_agent(model,tools,memory):
+    tools_map = {tool.name: tool for tool in tools}
+    if "save_ticket" not in tools_map:
+        raise ValueError("Agent 缺少终止工具 save_ticket")
+
     model = model.bind_tools(tools)
     async def llm_node(state)->dict :
         messages = [SystemMessage(content=prompt)] + state["messages"]
+        started_at = start_timer()
         response = await model.ainvoke(messages)
+        usage = getattr(response, "usage_metadata", None) or {}
+        log_duration(
+            "agent.llm",
+            started_at,
+            message_count=len(messages),
+            input_tokens=usage.get("input_tokens", "unknown"),
+            output_tokens=usage.get("output_tokens", "unknown"),
+            tool_calls=len(getattr(response, "tool_calls", []) or []),
+        )
         return {"messages": [response]}
 
     async def tools_node(state: MessageState)->dict :
-        tools_map = {t.name: t for t in tools}#对tool这个对象取出名字.从而方便名字到tool本身的映射.
-        ToolMessages = []
-        for call in state["messages"][-1].tool_calls:
+        calls = state["messages"][-1].tool_calls
+
+        async def invoke_tool(call):
+            if call["name"] == "save_ticket":
+                return ToolMessage(
+                    content="save_ticket 必须在其他工具完成后的独立轮次调用，本轮未执行。",
+                    tool_call_id=call["id"],
+                    name=call["name"],
+                )
             #我现在是取到了call,call是字典,要从字典从拿出name,args,id等信息,用来调用tool.call["name"]是拿到"check_warranty".
             t = tools_map[call["name"]]
+            started_at = start_timer()
             result = await t.ainvoke(call["args"])
-            ToolMessages.append(ToolMessage(content=str(result),tool_call_id=call["id"]))
+            log_duration("agent.tool", started_at, tool=call["name"])
+            return ToolMessage(
+                content=str(result),
+                tool_call_id=call["id"],
+                name=call["name"],
+            )
             # ToolMessage(content=result,tool_call_id=call["id"]) 这里的问题应该注意,你创建了ToolMessage这个数据类型在这里,却没有收集,没有赋予变量名,那不就是没有用上吗
             # ToolMessages = ToolMessages.append[ToolMessage]
+        ToolMessages = await asyncio.gather(*(invoke_tool(call) for call in calls))
         return {"messages": ToolMessages}
+
+    async def save_ticket_node(state: MessageState) -> dict:
+        """Execute the terminal tool and expose its result as the final AI reply."""
+        call = state["messages"][-1].tool_calls[0]
+        started_at = start_timer()
+        result = await tools_map["save_ticket"].ainvoke(call["args"])
+        log_duration("agent.tool", started_at, tool="save_ticket")
+        final_reply = str(result)
+        return {
+            "messages": [
+                ToolMessage(
+                    content=final_reply,
+                    tool_call_id=call["id"],
+                    name="save_ticket",
+                ),
+                AIMessage(content=final_reply),
+            ]
+        }
 
 
     #这个条件边函数应该放形参
     #add_conditional_edge和should_continue应该一起考虑,add_conditional_edge是自带函数
 
-    def should_continue(state: MessageState):
-        if state["messages"][-1].tool_calls:
-            return "tools"
-        else:
+    def route_after_llm(state: MessageState):
+        calls = state["messages"][-1].tool_calls
+        if not calls:
             return "end"
+        if len(calls) == 1 and calls[0]["name"] == "save_ticket":
+            return "save_ticket"
+        return "tools"
 
     graph = StateGraph(MessageState)
     graph.add_node("llm",llm_node)
     graph.add_node("tools",tools_node)
+    graph.add_node("save_ticket", save_ticket_node)
     graph.add_edge(START,"llm")
-    graph.add_conditional_edges("llm",should_continue,{"tools": "tools","end": END})
-    graph.add_edge("tools","llm")
+    graph.add_conditional_edges(
+        "llm",
+        route_after_llm,
+        {"tools": "tools", "save_ticket": "save_ticket", "end": END},
+    )
+    graph.add_edge("tools", "llm")
+    graph.add_edge("save_ticket", END)
 
     return graph.compile(checkpointer=memory)
 

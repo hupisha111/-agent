@@ -5,16 +5,18 @@
 
 ## 高优先级（面试必被问 / 硬伤）
 
-### 1. 修掉启动层小硬伤
+### 1. ✅ 修掉启动层小硬伤
 - `backend/main.py:28`：`from database import init_tables` → 应为 `from backend.database import init_tables`。当前能跑是靠从 `backend/` 目录下启动（cwd 漂移），这正是 TECH_NOTES 里总结过的坑，代码却踩着
 - `backend/main.py:40`：删除重构前遗留的"项目压根没有 agent"TODO 注释，与现状矛盾
 - **验收**：在项目根目录任意位置启动服务均正常；全文搜索 TODO 清理过期项
+- **结果（2026-09-06）**：数据库导入已改为 `backend.database`，根目录用 `python -m uvicorn backend.main:app` 启动验证通过；Agent 重构前的过期 TODO 已删除。
 
 ### 2. RAG 索引持久化（启动不再重建）
 - 现状：`rag_simple.py` 每次启动都 `Chroma.from_documents` 全量重新 embedding —— 慢且烧钱
-- 改法：persist 目录已存在 → `Chroma(persist_directory=..., embedding=...)` 直接加载；否则才建索引。SOP 文档更新时提供手动重建入口（脚本或参数开关）
+- 改法：persist 目录已存在 → `Chroma(persist_directory=..., embedding=...)` 直接加载；否则才建索引。SOP 更新后停服务并删除 `data/sop_db`，下次启动自动重建
 - 顺带：`text-embedding-v1` 换 `text-embedding-v4`（改动一行）
 - **验收**：二次启动耗时对比；数据记录在 PERF_TEST_NOTES.md 测试一
+- **进度（2026-09-06）**：索引复用已完成；为保证性能前后对比只改变一个变量，本轮继续使用 `text-embedding-v1`，v4 升级留作独立效果评估。
 
 ### 3. SSE 流式输出
 - 现状：`POST /chat` 同步等待完整回复，客诉场景首字延迟长

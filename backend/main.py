@@ -22,10 +22,11 @@ from backend.chat_router import router as chat_router
 from backend.config import LLM_API_KEY,LLM_BASE_URL,LLM_MODEL_NAME
 from backend.config import PORT, HOST, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
 from backend.config import REDIS_HOST, REDIS_PORT, REDIS_PASSWORD
+from backend.perf_metrics import log_duration, start_timer
 
 import aiomysql
 
-from database import init_tables
+from backend.database import init_tables
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = BASE_DIR / "data" / "checkpointer.db"
@@ -36,13 +37,13 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(level
 logger = logging.getLogger(__name__)
 
 
-#TODO 而且我早就发现,这个项目压根没有agent,llm只有返回文本的能力,其他工具调用,RAG,OCR的功能都是workflow(啥意思)代码写死的.
-#TODO 按照我的学习,应该还有checkpointer的调用,作为一个agent.
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    #TODO """应用生命周期管理：启动时初始化数据库和 RAG 索引，关闭时清理资源。"""
+    """应用生命周期管理：启动时初始化依赖，关闭时释放资源。"""
+    startup_started = start_timer()
 
     # ===== 数据库连接池 =====
+    stage_started = start_timer()
     pool = await aiomysql.create_pool(
         host=DB_HOST,
         port=DB_PORT,
@@ -51,14 +52,18 @@ async def lifespan(app: FastAPI):
         db=DB_NAME,
         autocommit=False,
     )
+    log_duration("startup.db_pool", stage_started)
     app.state.pool = pool#TODO app.state.db_pool是什么
     logger.info(" MariaDB 连接池已创建")
 
     # 建表
+    stage_started = start_timer()
     await init_tables(pool) #项目一运行就建表了,能不能改成有insert请求过来再建表呢. 不需要了,因为启动就建表,还能防止异步请求同时进来产生冲突
+    log_duration("startup.init_tables", stage_started)
     logger.info(" 数据库表初始化完成")
 
     #===========Redis初始化==============
+    stage_started = start_timer()
     redis_client = redis.Redis(
         host=REDIS_HOST,
         port=REDIS_PORT,
@@ -66,28 +71,39 @@ async def lifespan(app: FastAPI):
         decode_responses=True,
         protocol=2
     )
+    log_duration("startup.redis_client", stage_started, note="lazy_client_only")
     app.state.redis_client = redis_client
     logger.info(" redis初始化完成")
 
 
     #==========tools初始化============
+    stage_started = start_timer()
     app.state.tools = [make_save_ticket(pool), make_rag(), make_warranty(redis_client, pool)]
-    app.state.ocr_extract = make_ocr_extractor()  # OCR 不进 agent tools，由 controller 直接调用
+    log_duration("startup.tools", stage_started)
+    stage_started = start_timer()
+    app.state.ocr_extract = make_ocr_extractor()  # 启动时预热，后续附件请求复用同一实例
+    log_duration("startup.ocr", stage_started)
     logger.info("tools初始化完成")
 
     #==========model初始化==============
+    stage_started = start_timer()
     app.state.model = init_chat_model(
         model=LLM_MODEL_NAME,
         model_provider="openai",
         api_key=LLM_API_KEY,
         base_url=LLM_BASE_URL
     )#TODO 就这一句话是怎么找到我配置在.env和config上的key呢
+    log_duration("startup.chat_model", stage_started)
     logger.info("model初始化完成")
 
     # ==========agent初始化==============
     async with AsyncSqliteSaver.from_conn_string(DB_PATH.as_posix()) as memory:
+        stage_started = start_timer()
         app.state.agent = make_agent(app.state.model,app.state.tools,memory)
+        log_duration("startup.agent", stage_started)
         logger.info("agent初始化完成")
+
+        log_duration("startup.total", startup_started)
 
         yield
 

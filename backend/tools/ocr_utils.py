@@ -10,6 +10,7 @@ from typing import Optional
 
 import cv2# cv2是啥
 import numpy as np
+from backend.perf_metrics import log_duration, start_timer
 
 logger = logging.getLogger(__name__)# logging是一个对象吗,logger是什么呢,我只知道log是日志打印,具体不太清楚
 
@@ -76,6 +77,7 @@ def _extract_sn_hint(text: str) -> Optional[str]: #TODO 这一整段我都看不
 # ==========================================
 def make_ocr_extractor():
     """外层：初始化 OCR 引擎，返回内层提取函数"""
+    init_started = start_timer()
 
     os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "1")#TODO 这两个配置常量是什么,setdefault是设置默认值吗,如果它们已经有值了呢
     os.environ.setdefault("GLOG_minloglevel", "2")
@@ -84,6 +86,7 @@ def make_ocr_extractor():
     logger.info("[OCR] 正在初始化 PaddleOCR 引擎...")
     # PaddlePaddle>=3.3 的 oneDNN PIR 转换有 bug，CPU 推理必崩，须禁用（Paddle#77340）
     ocr = PaddleOCR(use_textline_orientation=True, lang='ch', enable_mkldnn=False)
+    log_duration("ocr.init.engine", init_started)
     logger.info("[OCR] PaddleOCR 引擎初始化完成")
 
     # ==========================================
@@ -169,6 +172,7 @@ def make_ocr_extractor():
             {"text": 清洗后的全文,
              "sn_hint": 正则找到的可能 SN 码（仅供参考，LLM 需自行验证）}
         """
+        started_at = start_timer()
         try:
             if file_type == "video":
                 raw_text = _ocr_video(file_bytes)
@@ -177,12 +181,15 @@ def make_ocr_extractor():
 
             clean_text = _clean_ocr_text(raw_text) if raw_text else ""
 
-            return {
+            output = {
                 "text": clean_text,
                 "sn_hint": _extract_sn_hint(clean_text),
             }
+            log_duration("ocr.extract", started_at, file_type=file_type, text_chars=len(clean_text))
+            return output
         except Exception as e:
             logger.error(f"[OCR] 提取失败: {e}")
+            log_duration("ocr.extract_failed", started_at, file_type=file_type, error_type=type(e).__name__)
             return {"text": "", "sn_hint": None}
 
     return ocr_extract

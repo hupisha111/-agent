@@ -7,7 +7,11 @@ uploads/
 chroma_db/
 data/sop_db/
 *.db
+*.db-shm
+*.db-wal
 *.log
+/perf_*.json
+/data/perf/benchmark_*.json
 ~$*
 .claude
 CLAUDE.md

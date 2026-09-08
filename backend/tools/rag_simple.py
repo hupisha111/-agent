@@ -3,6 +3,8 @@ from pathlib import Path
 import bm25s
 import jieba
 import logging
+import threading
+from backend.perf_metrics import log_duration, start_timer
 from langchain.chat_models import init_chat_model
 from langchain_core.documents import Document
 from langchain_core.tools import tool
@@ -95,41 +97,80 @@ def _min_max_normalize(
 
 
 def make_rag_engine(
-        file_path: str = str(BASE_DIR/"data/sop/scenarios"),
-        persist_directory: Optional[str] = str(BASE_DIR/"data/sop_db"),
-        collection_name: str = "sop_knowledge_cosine_v1",
-        dense_threshold: Optional[float] = DENSE_SCORE_THRESHOLD,
-        bm25_threshold: Optional[float] = BM25_SCORE_THRESHOLD,
+    file_path: str = str(BASE_DIR/"data/sop/scenarios"),
+    persist_directory: Optional[str] = str(BASE_DIR/"data/sop_db"),
+    collection_name: str = "sop_knowledge_cosine_v1",
+    dense_threshold: Optional[float] = DENSE_SCORE_THRESHOLD,
+    bm25_threshold: Optional[float] = BM25_SCORE_THRESHOLD,
 ) -> Callable[[str], dict]:
     """构建混合检索引擎，并暴露评测所需的原始与融合结果。"""
+    total_started = start_timer()
     # 一个场景文件就是一个完整 chunk，不跨场景做字符切分或 overlap。
+    stage_started = start_timer()
     chunks = load_sop_scenarios(file_path)
+    log_duration("rag.init.load_documents", stage_started, chunks=len(chunks))
 
     #向量化
+    stage_started = start_timer()
     dashscope_embeddings = DashScopeEmbeddings(
         model="text-embedding-v1",
         dashscope_api_key=DASHSCOPE_API_KEY
     )
+    log_duration("rag.init.embedding_client", stage_started)
 
-    #向量库 TODO 先采用langchain封装好的chroma跑通,后面再自己改造
-    vectordb = Chroma.from_documents(
-        documents=chunks,
-        embedding=dashscope_embeddings,
-        ids=[chunk.metadata["section_id"] for chunk in chunks],
-        persist_directory=persist_directory,
-        collection_name=collection_name,
-        collection_configuration={"hnsw": {"space": "cosine"}},
+    # 已存在且非空的 collection 直接加载；SOP 变更后删除持久化目录再重启即可重建。
+    stage_started = start_timer()
+    if persist_directory and Path(persist_directory).exists():
+        existing_vectordb = Chroma(
+            persist_directory=persist_directory,
+            embedding_function=dashscope_embeddings,
+            collection_name=collection_name,
+            collection_configuration={"hnsw": {"space": "cosine"}},
+        )
+        vectordb = existing_vectordb
+        index_mode = "loaded" if vectordb.get(limit=1).get("ids") else "empty"
+    else:
+        vectordb = None
+        index_mode = "rebuild"
+
+    if vectordb is None or index_mode == "empty":
+        vectordb = Chroma.from_documents(
+            documents=chunks,
+            embedding=dashscope_embeddings,
+            ids=[chunk.metadata["section_id"] for chunk in chunks],
+            persist_directory=persist_directory,
+            collection_name=collection_name,
+            collection_configuration={"hnsw": {"space": "cosine"}},
+        )
+        index_mode = "built"
+
+    log_duration(
+        "rag.init.vector_store",
+        stage_started,
+        chunks=len(chunks),
+        index_mode=index_mode,
     )
 
-    #检索方案:query重写,现在已有vectordb,query重写还要有对应模型.
-    #要点:怎么重写query,考虑到向量化模型依据语义对query重写,所以应该把query重写为语义更清晰明确
-    rewrite_model=init_chat_model(
-        LLM_MODEL_NAME,
-        model_provider="openai",
-        api_key=LLM_API_KEY,
-        base_url=LLM_BASE_URL,
-        temperature=0,
-    )
+    # 只在首次低 BM25 置信度请求时创建重写模型客户端。
+    rewrite_model = None
+    rewrite_model_lock = threading.Lock()
+
+    def get_rewrite_model():
+        nonlocal rewrite_model
+        if rewrite_model is None:
+            with rewrite_model_lock:
+                if rewrite_model is None:
+                    stage_started = start_timer()
+                    rewrite_model = init_chat_model(
+                        LLM_MODEL_NAME,
+                        model_provider="openai",
+                        api_key=LLM_API_KEY,
+                        base_url=LLM_BASE_URL,
+                        temperature=0,
+                    )
+                    log_duration("rag.query.rewrite_model_init", stage_started)
+        return rewrite_model
+
     prompt_template = """
     你的任务是把用户问题(query)改写成更适合用来转变为向量和进行语义匹配的形式,
     你需要优化query的表达,消除模糊不清的地方,但不能添加query没有表达的意思
@@ -158,41 +199,60 @@ def make_rag_engine(
 
     #现在采用bm25s库来构建retriever
     #chunks是个List[(page_content,metadata)],一步步拆开到text
+    stage_started = start_timer()
     corpus = chunks
     corpus_tokens = [jieba.lcut(c.page_content) for c in chunks]
     retriever = bm25s.BM25(corpus=corpus)
     retriever.index(corpus_tokens)
+    log_duration("rag.init.bm25", stage_started, chunks=len(chunks))
 
     def retrieve_with_details(query: str) -> dict:
-        rewrite_prompt = prompt_template.format(query=query)
-        response = rewrite_model.invoke(rewrite_prompt)#model.invoke只接收一个入参,所以把query放到rewrite_prompt里面
-        rewrite_query = response.content
+        total_query_started = start_timer()
+
+        # BM25 使用原始词；其 top-1 分数同时充当自适应 query 重写门控。
+        stage_started = start_timer()
+        query_tokens = jieba.lcut(query)
+        bm25_docs, bm25_scores = retriever.retrieve([query_tokens], k=3)
+        log_duration("rag.query.bm25", stage_started, tokens=len(query_tokens))
+        docs = bm25_docs[0]
+        scores = bm25_scores[0]
+        raw_bm25_results = [
+            (docs[i], float(scores[i]))
+            for i in range(len(docs))
+        ]
+        bm25_top_score = max((score for _, score in raw_bm25_results), default=0.0)
+        should_rewrite = bm25_top_score < BM25_SCORE_THRESHOLD
+
+        if should_rewrite:
+            rewrite_prompt = prompt_template.format(query=query)
+            stage_started = start_timer()
+            response = get_rewrite_model().invoke(rewrite_prompt)#model.invoke只接收一个入参,所以把query放到rewrite_prompt里面
+            rewrite_query = response.content
+            rewrite_usage = getattr(response, "usage_metadata", None) or {}
+            log_duration(
+                "rag.query.rewrite",
+                stage_started,
+                input_tokens=rewrite_usage.get("input_tokens", "unknown"),
+                output_tokens=rewrite_usage.get("output_tokens", "unknown"),
+            )
+        else:
+            rewrite_query = query
 
         #混合检索
         #1.稠密检索
+        stage_started = start_timer()
         raw_vector_results = vectordb.similarity_search_with_relevance_scores(
             rewrite_query,
             k=3,
         )
+        log_duration("rag.query.vector", stage_started, results=len(raw_vector_results))
 
         #2.稀疏检索,需要原始文档,分词器,bm25.
 
 
 
-        #检索
-        # 稀疏检索保留用户原词，避免 LLM 改写导致关键词和 BM25 分数漂移。
-        query_tokens = jieba.lcut(query)
-        results, scores = retriever.retrieve([query_tokens], k=3)#results,scores都是n(n取决于[query_tokens]的个数)维数组
-        docs = results[0]
-        scores = scores[0]
-
-        #拼接得到bm25_results,首先是列表[],列表里边的单位是(docs[i], float(scores[i])),再用i for循环取呗
-        raw_bm25_results = [
-            (docs[i], float(scores[i]))
-            for i in range(len(docs))
-        ]
-
         # 两路分数使用各自的绝对门槛；任一路达标的候选都可进入融合阶段。
+        stage_started = start_timer()
         vector_candidates = [
             (doc, score) for doc, score in raw_vector_results
             if dense_threshold is None or score >= dense_threshold
@@ -221,10 +281,18 @@ def make_rag_engine(
 
         sorted_content = sorted(fused_scores, key=fused_scores.get, reverse=True)[:3]
         results = [(docs[content], fused_scores[content]) for content in sorted_content]
+        log_duration("rag.query.fusion", stage_started, results=len(results))
+        log_duration(
+            "rag.query.total",
+            total_query_started,
+            results=len(results),
+            rewritten=should_rewrite,
+        )
 
         return {
             "original_query": query,
             "rewritten_query": rewrite_query,
+            "query_rewritten": should_rewrite,
             "raw_vector_results": raw_vector_results,
             "raw_bm25_results": raw_bm25_results,
             "filtered_vector_results": vector_candidates,
@@ -233,6 +301,7 @@ def make_rag_engine(
             "results": results,
         }
 
+    log_duration("rag.init.total", total_started, chunks=len(chunks))
     logger.info("rag初始化完成")
     return retrieve_with_details
 

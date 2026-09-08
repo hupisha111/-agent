@@ -3,6 +3,7 @@ from typing import Literal
 
 from backend.database import insert_ticket, generate_ticket_id, generate_extracted_data
 from langchain_core.tools import tool
+from backend.perf_metrics import log_duration, start_timer
 
 logger = logging.getLogger(__name__)
 
@@ -49,8 +50,13 @@ def make_save_ticket(pool):
             warranty_status: 质保状态（可选，缺省为 Unknown）
         """
         # 扁平参数重组回数据库期望的嵌套结构
+        total_started = start_timer()
+        stage_started = start_timer()
         ticket_id = await generate_ticket_id(pool)
+        log_duration("ticket.generate_id", stage_started)
+        stage_started = start_timer()
         extracted_data = await generate_extracted_data(pool,sn_code)
+        log_duration("ticket.lookup_product", stage_started, found=extracted_data.get("sn_code") is not None)
         ticket = {
             "ticket_id": ticket_id,
             "extracted_data": extracted_data,
@@ -64,8 +70,11 @@ def make_save_ticket(pool):
             "auto_reply_sent": auto_reply_sent,
         }
 
+        stage_started = start_timer()
         await insert_ticket(pool, ticket)
+        log_duration("ticket.insert", stage_started)
+        log_duration("ticket.total", total_started)
         logger.info(f"工单 {ticket_id} 已生成")
-        return f"工单 {ticket_id} 已成功生成并入库"
+        return f"{auto_reply_sent}\n\n工单 {ticket_id} 已成功生成并入库。"
 
     return save_ticket
