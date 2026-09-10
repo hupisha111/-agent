@@ -24,7 +24,7 @@ DEFAULT_SOP_PATH = BASE_DIR / "data" / "sop" / "scenarios"
 # config.py 在导入时校验密钥，因此必须先显式加载 backend/.env。
 load_dotenv(BASE_DIR / "backend" / ".env")
 
-from backend.tools.rag_simple import (  # noqa: E402
+from backend.test.rag_simple_profiled import (  # noqa: E402
     BM25_SCORE_THRESHOLD,
     DENSE_SCORE_THRESHOLD,
     make_rag_engine,

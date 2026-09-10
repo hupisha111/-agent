@@ -118,6 +118,13 @@ if not DASHSCOPE_API_KEY:
 
 logger.info("RAG 配置已加载")
 
+# 重排默认关闭；配置业务空间地址后开启。密钥默认复用 DashScope。
+RERANK_ENABLED = os.getenv("RERANK_ENABLED", "false").lower() in {"true", "1", "yes"}
+RERANK_API_URL = os.getenv("RERANK_API_URL", "")
+RERANK_API_KEY = os.getenv("RERANK_API_KEY") or DASHSCOPE_API_KEY
+RERANK_MODEL = os.getenv("RERANK_MODEL", "qwen3-rerank")
+RERANK_TIMEOUT_SECONDS = float(os.getenv("RERANK_TIMEOUT_SECONDS", "10"))
+
 # ================= 6. ERP 系统配置 =================
 """
 ERP 系统集成配置（可选）

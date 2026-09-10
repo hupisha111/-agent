@@ -22,7 +22,7 @@ from backend.chat_router import router as chat_router
 from backend.config import LLM_API_KEY,LLM_BASE_URL,LLM_MODEL_NAME
 from backend.config import PORT, HOST, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
 from backend.config import REDIS_HOST, REDIS_PORT, REDIS_PASSWORD
-from backend.perf_metrics import log_duration, start_timer
+from backend.test.perf_metrics import log_duration, start_timer
 
 import aiomysql
 

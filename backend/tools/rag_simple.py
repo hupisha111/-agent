@@ -3,8 +3,9 @@ from pathlib import Path
 import bm25s
 import jieba
 import logging
+import math
 import threading
-from backend.perf_metrics import log_duration, start_timer
+from time import perf_counter
 from langchain.chat_models import init_chat_model
 from langchain_core.documents import Document
 from langchain_core.tools import tool
@@ -12,6 +13,9 @@ from backend.config import DASHSCOPE_API_KEY
 from langchain_chroma import Chroma
 from langchain_community.embeddings import DashScopeEmbeddings
 from backend.config import LLM_API_KEY, LLM_BASE_URL, LLM_MODEL_NAME
+from backend.config import (RERANK_ENABLED, RERANK_API_URL, RERANK_API_KEY,
+                            RERANK_MODEL, RERANK_TIMEOUT_SECONDS)
+import requests
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -30,6 +34,10 @@ REQUIRED_SCENARIO_METADATA = {
 # Dense 与 BM25 分数量纲不同，分别过滤后取候选并集。
 DENSE_SCORE_THRESHOLD = 0.43
 BM25_SCORE_THRESHOLD = 3.00
+
+
+class RerankError(RuntimeError):
+    """外部重排请求失败或返回了无法使用的数据。"""
 
 
 def _parse_markdown_scenario(path: Path) -> Document:
@@ -70,11 +78,12 @@ def load_sop_scenarios(directory: str) -> List[Document]:
         raise ValueError(f"SOP 场景目录中没有 Markdown 文件: {scenario_directory}")
 
     documents = [_parse_markdown_scenario(path) for path in paths]
-    section_ids = [document.metadata["section_id"] for document in documents]
+    section_ids = [document.metadata["section_id"] for document in documents]# section:部分.
     if len(section_ids) != len(set(section_ids)):
         raise ValueError("SOP 场景 section_id 存在重复")
     return documents
 
+# 融合分数保留作基线和重排失败的回退。
 def _min_max_normalize(
         results: List[Tuple[Document, float]],
 ) -> List[Tuple[Document, float]]:
@@ -95,31 +104,160 @@ def _min_max_normalize(
         for (document, _), score in zip(results, normalized_scores)
     ]
 
+def _unique_documents(
+        vector_candidates: List[Tuple[Document, float]],
+        bm25_candidates: List[Tuple[Document, float]],
+) -> List[Document]:
+    """按 section_id 合并两路候选，并保留首次出现的顺序。"""
+    documents_by_section = {}
+    for document, _ in vector_candidates + bm25_candidates:
+        section_id = document.metadata.get("section_id")
+        if not section_id:
+            raise ValueError("候选 SOP 缺少 section_id")
+        documents_by_section.setdefault(section_id, document)
+    return list(documents_by_section.values())
 
+
+def weighted_fusion(
+        vector_candidates: List[Tuple[Document, float]],
+        bm25_candidates: List[Tuple[Document, float]],
+        top_k: int = 3,
+) -> List[Tuple[Document, float]]:
+    """分别归一化两路分数，再按 0.5/0.5 融合并按 section_id 去重。"""
+    vector_results = _min_max_normalize(vector_candidates)
+    bm25_results = _min_max_normalize(bm25_candidates)
+    fused_scores = {}
+    documents_by_section = {}
+
+    for document, score in vector_results:
+        section_id = document.metadata["section_id"]
+        fused_scores[section_id] = fused_scores.get(section_id, 0.0) + 0.5 * score
+        documents_by_section[section_id] = document
+
+    for document, score in bm25_results:
+        section_id = document.metadata["section_id"]
+        fused_scores[section_id] = fused_scores.get(section_id, 0.0) + 0.5 * score
+        documents_by_section[section_id] = document
+
+    sorted_section_ids = sorted(fused_scores, key=fused_scores.get, reverse=True)
+    return [
+        (documents_by_section[section_id], fused_scores[section_id])
+        for section_id in sorted_section_ids[:top_k]
+    ]
+
+
+def rerank(
+        vector_candidates: List[Tuple[Document, float]],
+        bm25_candidates: List[Tuple[Document, float]],
+        query: str,
+        top_k: int = 3,
+) -> List[Tuple[Document, float]]:
+    """调用 Qwen Rerank，对两路召回的唯一候选重新排序。"""
+    candidates = _unique_documents(vector_candidates, bm25_candidates)
+    if len(candidates) < 2:
+        raise RerankError("候选不足两份，无需调用重排模型")
+
+    try:
+        response = requests.post(
+            RERANK_API_URL,
+            headers={"Authorization": f"Bearer {RERANK_API_KEY}"},
+            json={
+                "model": RERANK_MODEL,
+                "query": query,
+                "documents": [document.page_content for document in candidates],
+                "top_n": min(top_k, len(candidates)),
+            },
+            timeout=(3, RERANK_TIMEOUT_SECONDS),
+        )
+        response.raise_for_status()
+        data = response.json()
+    except (requests.RequestException, ValueError) as exc:
+        raise RerankError("重排 API 请求失败") from exc
+
+    if not isinstance(data, dict):
+        raise RerankError("重排 API 返回的响应不是字典")
+    rerank_items = data.get("results")
+
+    expected_count = min(top_k, len(candidates))
+    if not isinstance(rerank_items, list) or len(rerank_items) != expected_count:
+        raise RerankError("重排 API 返回的 results 数量异常")
+
+    rerank_results = []
+    seen_indices = set()
+    for item in rerank_items:
+        if not isinstance(item, dict):
+            raise RerankError("重排结果不是字典")
+
+        index = item.get("index")
+        score = item.get("relevance_score")
+        if (type(index) is not int or not 0 <= index < len(candidates)
+                or index in seen_indices):
+            raise RerankError("重排结果包含非法或重复的 index")
+        if (type(score) not in (int, float) or not math.isfinite(score)
+                or not 0.0 <= score <= 1.0):
+            raise RerankError("重排结果包含非法分数")
+
+        seen_indices.add(index)
+        rerank_results.append((candidates[index], float(score)))
+
+    rerank_results.sort(key=lambda result: result[1], reverse=True)
+    return rerank_results
+
+
+def rank_candidates(
+        query: str,
+        vector_candidates: List[Tuple[Document, float]],
+        bm25_candidates: List[Tuple[Document, float]],
+        rerank_enabled: bool,
+) -> Tuple[List[Tuple[Document, float]], dict]:
+    """优先使用外部重排；关闭、跳过或失败时使用本地加权融合。"""
+    unique_count = len(_unique_documents(vector_candidates, bm25_candidates))
+    if unique_count == 0:
+        return [], {"status": "no_candidates", "latency_ms": 0.0}
+    if not rerank_enabled:
+        return weighted_fusion(vector_candidates, bm25_candidates), {
+            "status": "disabled", "latency_ms": 0.0,
+        }
+    if unique_count == 1:
+        return weighted_fusion(vector_candidates, bm25_candidates), {
+            "status": "skipped_single_candidate", "latency_ms": 0.0,
+        }
+
+    started_at = perf_counter()
+    try:
+        results = rerank(vector_candidates, bm25_candidates, query)
+        status, error = "success", None
+    except RerankError as exc:
+        logger.warning("Rerank failed (%s); using weighted fusion", type(exc).__name__)
+        results = weighted_fusion(vector_candidates, bm25_candidates)
+        status, error = "fallback", type(exc.__cause__ or exc).__name__
+
+    return results, {
+        "status": status,
+        "error": error,
+        "latency_ms": round((perf_counter() - started_at) * 1000, 2),
+    }
+
+#充当了原先闭包工厂的外层函数的角色?
 def make_rag_engine(
     file_path: str = str(BASE_DIR/"data/sop/scenarios"),
     persist_directory: Optional[str] = str(BASE_DIR/"data/sop_db"),
     collection_name: str = "sop_knowledge_cosine_v1",
     dense_threshold: Optional[float] = DENSE_SCORE_THRESHOLD,
     bm25_threshold: Optional[float] = BM25_SCORE_THRESHOLD,
+    rerank_enabled: bool = RERANK_ENABLED,
 ) -> Callable[[str], dict]:
     """构建混合检索引擎，并暴露评测所需的原始与融合结果。"""
-    total_started = start_timer()
     # 一个场景文件就是一个完整 chunk，不跨场景做字符切分或 overlap。
-    stage_started = start_timer()
     chunks = load_sop_scenarios(file_path)
-    log_duration("rag.init.load_documents", stage_started, chunks=len(chunks))
 
     #向量化
-    stage_started = start_timer()
     dashscope_embeddings = DashScopeEmbeddings(
         model="text-embedding-v1",
         dashscope_api_key=DASHSCOPE_API_KEY
     )
-    log_duration("rag.init.embedding_client", stage_started)
 
     # 已存在且非空的 collection 直接加载；SOP 变更后删除持久化目录再重启即可重建。
-    stage_started = start_timer()
     if persist_directory and Path(persist_directory).exists():
         existing_vectordb = Chroma(
             persist_directory=persist_directory,
@@ -144,23 +282,16 @@ def make_rag_engine(
         )
         index_mode = "built"
 
-    log_duration(
-        "rag.init.vector_store",
-        stage_started,
-        chunks=len(chunks),
-        index_mode=index_mode,
-    )
-
     # 只在首次低 BM25 置信度请求时创建重写模型客户端。
     rewrite_model = None
     rewrite_model_lock = threading.Lock()
 
+    #TODO 详细了解是如何做到依据需求加载重写query的功能; 看不懂
     def get_rewrite_model():
         nonlocal rewrite_model
         if rewrite_model is None:
             with rewrite_model_lock:
                 if rewrite_model is None:
-                    stage_started = start_timer()
                     rewrite_model = init_chat_model(
                         LLM_MODEL_NAME,
                         model_provider="openai",
@@ -168,7 +299,6 @@ def make_rag_engine(
                         base_url=LLM_BASE_URL,
                         temperature=0,
                     )
-                    log_duration("rag.query.rewrite_model_init", stage_started)
         return rewrite_model
 
     prompt_template = """
@@ -199,21 +329,15 @@ def make_rag_engine(
 
     #现在采用bm25s库来构建retriever
     #chunks是个List[(page_content,metadata)],一步步拆开到text
-    stage_started = start_timer()
     corpus = chunks
     corpus_tokens = [jieba.lcut(c.page_content) for c in chunks]
     retriever = bm25s.BM25(corpus=corpus)
     retriever.index(corpus_tokens)
-    log_duration("rag.init.bm25", stage_started, chunks=len(chunks))
 
     def retrieve_with_details(query: str) -> dict:
-        total_query_started = start_timer()
-
         # BM25 使用原始词；其 top-1 分数同时充当自适应 query 重写门控。
-        stage_started = start_timer()
         query_tokens = jieba.lcut(query)
         bm25_docs, bm25_scores = retriever.retrieve([query_tokens], k=3)
-        log_duration("rag.query.bm25", stage_started, tokens=len(query_tokens))
         docs = bm25_docs[0]
         scores = bm25_scores[0]
         raw_bm25_results = [
@@ -225,34 +349,23 @@ def make_rag_engine(
 
         if should_rewrite:
             rewrite_prompt = prompt_template.format(query=query)
-            stage_started = start_timer()
             response = get_rewrite_model().invoke(rewrite_prompt)#model.invoke只接收一个入参,所以把query放到rewrite_prompt里面
             rewrite_query = response.content
-            rewrite_usage = getattr(response, "usage_metadata", None) or {}
-            log_duration(
-                "rag.query.rewrite",
-                stage_started,
-                input_tokens=rewrite_usage.get("input_tokens", "unknown"),
-                output_tokens=rewrite_usage.get("output_tokens", "unknown"),
-            )
         else:
             rewrite_query = query
 
         #混合检索
         #1.稠密检索
-        stage_started = start_timer()
         raw_vector_results = vectordb.similarity_search_with_relevance_scores(
             rewrite_query,
             k=3,
         )
-        log_duration("rag.query.vector", stage_started, results=len(raw_vector_results))
 
         #2.稀疏检索,需要原始文档,分词器,bm25.
 
 
 
         # 两路分数使用各自的绝对门槛；任一路达标的候选都可进入融合阶段。
-        stage_started = start_timer()
         vector_candidates = [
             (doc, score) for doc, score in raw_vector_results
             if dense_threshold is None or score >= dense_threshold
@@ -262,31 +375,11 @@ def make_rag_engine(
             if bm25_threshold is None or score >= bm25_threshold
         ]
 
-        #接下来是加权求和,已得vectordb_results和bm25_results(数据结构都是List[Tuple(document,score)])
-        #思路是先用min-max对二者score统一,然后是加权求和,
-        #先取出scores,用到元组解包
-        vector_results = _min_max_normalize(vector_candidates)
-        bm25_results = _min_max_normalize(bm25_candidates)
-
-        #加权求和融合
-        fused_scores = {}
-        docs = {}
-
-        for doc, score in vector_results:
-            fused_scores[doc.page_content] = fused_scores.get(doc.page_content, 0) + 0.5 * score
-            docs[doc.page_content] = doc
-        for doc, score in bm25_results:
-            fused_scores[doc.page_content] = fused_scores.get(doc.page_content, 0) + 0.5 * score
-            docs[doc.page_content] = doc
-
-        sorted_content = sorted(fused_scores, key=fused_scores.get, reverse=True)[:3]
-        results = [(docs[content], fused_scores[content]) for content in sorted_content]
-        log_duration("rag.query.fusion", stage_started, results=len(results))
-        log_duration(
-            "rag.query.total",
-            total_query_started,
-            results=len(results),
-            rewritten=should_rewrite,
+        results, rerank_details = rank_candidates(
+            query,
+            vector_candidates,
+            bm25_candidates,
+            rerank_enabled,
         )
 
         return {
@@ -298,15 +391,16 @@ def make_rag_engine(
             "filtered_vector_results": vector_candidates,
             "filtered_bm25_results": bm25_candidates,
             "retrieval_found": bool(results),
+            "rerank": rerank_details,
+            "score_source": "rerank" if rerank_details["status"] == "success" else "fusion",
             "results": results,
         }
 
-    log_duration("rag.init.total", total_started, chunks=len(chunks))
     logger.info("rag初始化完成")
     return retrieve_with_details
 
 
-#现在我要把rag模块改成闭包函数
+#多套一层壳,其实是方便了RAG_detail的测评和RAG实际工作时返回的内容.
 def make_rag(file_path: str = str(BASE_DIR/"data/sop/scenarios"),
              persist_directory: Optional[str] = str(BASE_DIR/"data/sop_db"),
              collection_name: str = "sop_knowledge_cosine_v1"):
@@ -324,7 +418,7 @@ def make_rag(file_path: str = str(BASE_DIR/"data/sop/scenarios"),
             query: 用户对产品问题或客诉场景的描述
 
         Returns:
-            包含3个元组的列表，每个元组为 (Document, 相关性分数)
+            最多3个元组，每个为 (Document, 排序分数)；分数不代表正确概率。
         """
         return retrieve_with_details(query)["results"]
 

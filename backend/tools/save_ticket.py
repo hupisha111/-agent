@@ -3,7 +3,7 @@ from typing import Literal
 
 from backend.database import insert_ticket, generate_ticket_id, generate_extracted_data
 from langchain_core.tools import tool
-from backend.perf_metrics import log_duration, start_timer
+from backend.test.perf_metrics import log_duration, start_timer
 
 logger = logging.getLogger(__name__)
 

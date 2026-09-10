@@ -10,7 +10,7 @@ from typing import Callable
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from langchain_core.messages import HumanMessage, messages_to_dict
-from backend.perf_metrics import log_duration, reset_run_id, set_run_id, start_timer
+from backend.test.perf_metrics import log_duration, reset_run_id, set_run_id, start_timer
 
 logger = logging.getLogger(__name__)
 

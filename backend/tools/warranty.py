@@ -2,7 +2,7 @@ import logging
 from langchain_core.tools import tool
 from backend.database import select_warranty
 from datetime import date
-from backend.perf_metrics import log_duration, start_timer
+from backend.test.perf_metrics import log_duration, start_timer
 
 logger = logging.getLogger(__name__)
 
