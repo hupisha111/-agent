@@ -174,28 +174,14 @@ def rerank(
     except (requests.RequestException, ValueError) as exc:
         raise RerankError("重排 API 请求失败") from exc
 
-    if not isinstance(data, dict):
-        raise RerankError("重排 API 返回的响应不是字典")
     rerank_items = data.get("results")
-
-    expected_count = min(top_k, len(candidates))
-    if not isinstance(rerank_items, list) or len(rerank_items) != expected_count:
-        raise RerankError("重排 API 返回的 results 数量异常")
 
     rerank_results = []
     seen_indices = set()
     for item in rerank_items:
-        if not isinstance(item, dict):
-            raise RerankError("重排结果不是字典")
 
         index = item.get("index")
         score = item.get("relevance_score")
-        if (type(index) is not int or not 0 <= index < len(candidates)
-                or index in seen_indices):
-            raise RerankError("重排结果包含非法或重复的 index")
-        if (type(score) not in (int, float) or not math.isfinite(score)
-                or not 0.0 <= score <= 1.0):
-            raise RerankError("重排结果包含非法分数")
 
         seen_indices.add(index)
         rerank_results.append((candidates[index], float(score)))
