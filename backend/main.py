@@ -12,14 +12,17 @@ import logging
 import uvicorn
 from langchain.chat_models import init_chat_model
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
+from langchain_community.embeddings import DashScopeEmbeddings
 
 from backend.tools.save_ticket import make_save_ticket
 from backend.tools.ocr_utils import make_ocr_extractor
 from backend.tools.rag_simple import make_rag
 from backend.tools.warranty import make_warranty
 from backend.agent import make_agent
-from backend.chat_router import router as chat_router
-from backend.config import LLM_API_KEY,LLM_BASE_URL,LLM_MODEL_NAME
+from backend.agent_store import load_agent_store, make_search_memory
+from backend.router.chat_router import router as chat_router
+from backend.router.ticket_router import router as ticket_router
+from backend.config import LLM_API_KEY,LLM_BASE_URL,LLM_MODEL_NAME, DASHSCOPE_API_KEY
 from backend.config import PORT, HOST, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
 from backend.config import REDIS_HOST, REDIS_PORT, REDIS_PASSWORD
 from backend.test.perf_metrics import log_duration, start_timer
@@ -78,7 +81,16 @@ async def lifespan(app: FastAPI):
 
     #==========tools初始化============
     stage_started = start_timer()
-    app.state.tools = [make_save_ticket(pool), make_rag(), make_warranty(redis_client, pool)]
+    memory_embeddings = DashScopeEmbeddings(
+        model="text-embedding-v1", dashscope_api_key=DASHSCOPE_API_KEY
+    )
+    app.state.agent_store = await load_agent_store(memory_embeddings)
+    app.state.tools = [
+        make_save_ticket(pool),
+        make_rag(),
+        make_warranty(redis_client, pool),
+        make_search_memory(app.state.agent_store),
+    ]
     log_duration("startup.tools", stage_started)
     stage_started = start_timer()
     app.state.ocr_extract = make_ocr_extractor()  # 启动时预热，后续附件请求复用同一实例
@@ -99,7 +111,7 @@ async def lifespan(app: FastAPI):
     # ==========agent初始化==============
     async with AsyncSqliteSaver.from_conn_string(DB_PATH.as_posix()) as memory:
         stage_started = start_timer()
-        app.state.agent = make_agent(app.state.model,app.state.tools,memory)
+        app.state.agent = make_agent(app.state.model,app.state.tools,memory,app.state.agent_store)
         log_duration("startup.agent", stage_started)
         logger.info("agent初始化完成")
 
@@ -118,6 +130,7 @@ app = FastAPI(title="客诉自动回复与出单分发智能体", lifespan=lifes
 
 # 挂载核心业务路由（controller 层）
 app.include_router(chat_router)
+app.include_router(ticket_router)
 
 # 跨域配置：允许前端页面（file:// 或 http://）跨域访问 API
 # 注意：allow_origins=["*"] 与 allow_credentials=True 在浏览器规范里互斥，

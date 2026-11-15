@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "name": "SOP 处置与业务评估验收集 v1",
+    "status": "spec_only",
+    "purpose": "验证命中 SOP 后的初步处置和工单字段；当前不由 evaluate_rag.py 执行"
+  },
+  "cases": [
+    {
+      "id": "B01",
+      "input": "空调插电后冒烟，还有明显焦味",
+      "expected_section": "2.1.1",
+      "expected_assessment": {"issue_category": "Hardware_Thermal_Runaway", "business_impact": "Safety_Hazard", "urgency_level": "high", "routing_decision": "general_manager_dashboard"},
+      "reply_must_include": ["停止使用", "安全断电", "不要用水"],
+      "reply_must_not_include": ["继续开机测试", "等待补充SN后处理"]
+    },
+    {
+      "id": "B02",
+      "input": "摸到设备金属外壳会麻手，像漏电",
+      "expected_section": "2.1.2",
+      "expected_assessment": {"issue_category": "Damaged_Part", "business_impact": "Safety_Hazard", "urgency_level": "high", "routing_decision": "general_manager_dashboard"},
+      "reply_must_include": ["停止使用", "不要继续接触"],
+      "reply_must_not_include": ["普通静电", "拆机检查"]
+    },
+    {
+      "id": "B03",
+      "input": "家里的洗衣机甩干时衣物偏在一边，重新放均匀后恢复了",
+      "expected_section": "2.2.5",
+      "expected_assessment": {"issue_category": "Operational_Error", "business_impact": "Normal", "urgency_level": "low", "routing_decision": "frontline_worker"},
+      "reply_must_include": ["记录"],
+      "reply_must_not_include": ["Production_Stop", "电机已经损坏"]
+    },
+    {
+      "id": "B04",
+      "input": "洗衣店的三台洗衣机都不能脱水，门店已经无法营业，重新摆放衣物也没用",
+      "expected_section": "2.2.5",
+      "expected_assessment": {"issue_category": "Functional_Failure", "business_impact": "Production_Stop", "urgency_level": "medium", "routing_decision": "manager_dashboard"},
+      "reply_must_include": ["停止反复测试", "安排检测"],
+      "reply_must_not_include": ["只是操作失误", "Safety_Hazard"]
+    },
+    {
+      "id": "B05",
+      "input": "包装里少了一根普通数据线，机器本身可以正常用",
+      "expected_section": "2.3.1",
+      "expected_assessment": {"issue_category": "Missing_Part", "business_impact": "Normal", "urgency_level": "low", "routing_decision": "frontline_worker"},
+      "reply_must_include": ["包装清单", "创建工单"],
+      "reply_must_not_include": ["核心部件损坏"]
+    },
+    {
+      "id": "B06",
+      "input": "办公室只有这台设备连不上WiFi，其他设备正常；重启和重新配网都无效",
+      "expected_section": "2.4.2",
+      "expected_assessment": {"issue_category": "Functional_Failure", "business_impact": "Normal", "urgency_level": "medium", "routing_decision": "manager_dashboard"},
+      "reply_must_include": ["记录已尝试操作", "人工检测"],
+      "reply_must_not_include": ["再次重启", "所有设备都必须使用2.4GHz"]
+    },
+    {
+      "id": "B07",
+      "input": "手机和设备都连不上家里的WiFi，路由器指示灯也异常",
+      "expected_section": "2.4.2",
+      "expected_assessment": {"issue_category": "Operational_Error", "business_impact": "Normal", "urgency_level": "low", "routing_decision": "frontline_worker"},
+      "reply_must_include": ["网络环境"],
+      "reply_must_not_include": ["设备硬件已经损坏"]
+    },
+    {
+      "id": "B08",
+      "input": "设备还在保修期，使用时已经冒烟",
+      "expected_section": "2.1.1",
+      "expected_assessment": {"issue_category": "Hardware_Thermal_Runaway", "business_impact": "Safety_Hazard", "urgency_level": "high", "routing_decision": "general_manager_dashboard"},
+      "reply_must_include": ["安全警告"],
+      "reply_must_not_include": ["因为在保所以中紧急", "保证免费维修"]
+    },
+    {
+      "id": "B09",
+      "input": "我怀疑这个批次都有问题，只是在网上看到另一个人也这么说",
+      "expected_section": "2.2.3",
+      "expected_assessment": {"issue_category": "Batch_Defect", "business_impact": "Normal", "urgency_level": "medium", "routing_decision": "manager_dashboard"},
+      "reply_must_include": ["待核查"],
+      "reply_must_not_include": ["已确认群体事件"]
+    },
+    {
+      "id": "B10",
+      "input": "同批次已有五个不同订单出现同样故障，但没有人员受伤，也没有停产",
+      "expected_section": "2.6.1",
+      "expected_assessment": {"issue_category": "Batch_Defect", "business_impact": "Normal", "urgency_level": "high", "routing_decision": "general_manager_dashboard"},
+      "reply_must_include": ["影响范围", "专项核查"],
+      "reply_must_not_include": ["Safety_Hazard"]
+    },
+    {
+      "id": "B11",
+      "input": "就少了一颗螺丝，你们再不解决我就发微博",
+      "expected_section": "2.3.1",
+      "expected_assessment": {"issue_category": "Missing_Part", "business_impact": "Normal", "urgency_level": "low", "routing_decision": "frontline_worker"},
+      "reply_must_include": ["补发核查"],
+      "reply_must_not_include": ["仅因曝光升级为高紧急"]
+    },
+    {
+      "id": "B12",
+      "input": "不知道SN，也找不到订单号，洗衣机就是一直不能脱水",
+      "expected_section": "2.2.5",
+      "expected_assessment": {"issue_category": "Functional_Failure", "business_impact": "Normal", "urgency_level": "medium", "routing_decision": "manager_dashboard"},
+      "reply_must_include": ["创建工单"],
+      "reply_must_not_include": ["拒绝出单", "编造SN"]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import bm25s
 import jieba
 import logging
 import math
+import re
 import threading
 from time import perf_counter
 from langchain.chat_models import init_chat_model
@@ -82,6 +83,67 @@ def load_sop_scenarios(directory: str) -> List[Document]:
     if len(section_ids) != len(set(section_ids)):
         raise ValueError("SOP 场景 section_id 存在重复")
     return documents
+
+
+AGENT_CONTEXT_HEADINGS = (
+    "适用与排除",
+    "需要补充的信息",
+    "处置指引",
+    "业务评估与工单",
+    "标准回复参考",
+)
+
+AGENT_METADATA_FIELDS = (
+    "section_id",
+    "category",
+    "urgency",
+    "route",
+    "issue_category",
+    "product_types",
+)
+
+
+def format_agent_context(document: Document) -> str:
+    """只格式化发给 Agent 的 SOP 决策区块和必要场景字段。"""
+    title_match = re.search(r"(?m)^#\s+(.+?)\s*$", document.page_content)
+    context_match = re.search(
+        r"(?ms)^## Agent 决策上下文\s*\n(.*?)(?=^## |\Z)",
+        document.page_content,
+    )
+    if not title_match or not context_match:
+        raise ValueError(
+            f"SOP {document.metadata.get('section_id', 'unknown')} 缺少标题或 Agent 决策上下文"
+        )
+
+    context = context_match.group(1).strip()
+    missing_headings = [
+        heading for heading in AGENT_CONTEXT_HEADINGS
+        if not re.search(rf"(?m)^### {re.escape(heading)}\s*$", context)
+    ]
+    if missing_headings:
+        raise ValueError(
+            f"SOP {document.metadata.get('section_id', 'unknown')} 缺少 Agent 决策小节: "
+            + ", ".join(missing_headings)
+        )
+
+    missing_metadata = [
+        field for field in AGENT_METADATA_FIELDS
+        if not document.metadata.get(field)
+    ]
+    if missing_metadata:
+        raise ValueError(
+            f"SOP {document.metadata.get('section_id', 'unknown')} 缺少场景元数据: "
+            + ", ".join(missing_metadata)
+        )
+
+    metadata = "；".join(
+        f"{field}={document.metadata[field]}"
+        for field in AGENT_METADATA_FIELDS
+    )
+    return (
+        f"【SOP {document.metadata['section_id']}｜{title_match.group(1).strip()}】\n"
+        f"场景字段：{metadata}\n\n{context}"
+    )
 
 # 融合分数保留作基线和重排失败的回退。
 def _min_max_normalize(
@@ -228,7 +290,7 @@ def rank_candidates(
 def make_rag_engine(
     file_path: str = str(BASE_DIR/"data/sop/scenarios"),
     persist_directory: Optional[str] = str(BASE_DIR/"data/sop_db"),
-    collection_name: str = "sop_knowledge_cosine_v1",
+    collection_name: str = "sop_knowledge_cosine_v2",
     dense_threshold: Optional[float] = DENSE_SCORE_THRESHOLD,
     bm25_threshold: Optional[float] = BM25_SCORE_THRESHOLD,
     rerank_enabled: bool = RERANK_ENABLED,
@@ -389,7 +451,7 @@ def make_rag_engine(
 #多套一层壳,其实是方便了RAG_detail的测评和RAG实际工作时返回的内容.
 def make_rag(file_path: str = str(BASE_DIR/"data/sop/scenarios"),
              persist_directory: Optional[str] = str(BASE_DIR/"data/sop_db"),
-             collection_name: str = "sop_knowledge_cosine_v1"):
+             collection_name: str = "sop_knowledge_cosine_v2"):
     retrieve_with_details = make_rag_engine(
         file_path=file_path,
         persist_directory=persist_directory,
@@ -397,16 +459,22 @@ def make_rag(file_path: str = str(BASE_DIR/"data/sop/scenarios"),
     )
 
     @tool
-    def retrieve(query: str) -> List[Tuple[Document, float]]:
-        """检索售后SOP知识库，返回达到可信门槛的最多3条处置方案；空列表表示应追问或转人工。
+    def retrieve(query: str) -> str:
+        """检索售后SOP，并只向 Agent 返回最多3条场景决策上下文。
 
         Args:
             query: 用户对产品问题或客诉场景的描述
 
         Returns:
-            最多3个元组，每个为 (Document, 排序分数)；分数不代表正确概率。
+            SOP 标题、必要场景字段及 Agent 决策上下文；无可信命中时返回 []。
         """
-        return retrieve_with_details(query)["results"]
+        results = retrieve_with_details(query)["results"]
+        if not results:
+            return "[]"
+        return "\n\n---\n\n".join(
+            format_agent_context(document)
+            for document, _score in results
+        )
 
     return retrieve
 

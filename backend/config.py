@@ -58,6 +58,11 @@ REDIS_HOST: str = os.getenv("REDIS_HOST", "localhost")
 REDIS_PORT: int = os.getenv("REDIS_PORT", "6379")
 REDIS_PASSWORD: str = os.getenv("REDIS_PASSWORD", "")
 
+# ==================2.6. JWT 身份验证配置 =======================
+# 密钥必须由部署环境提供；代码中不设置可被误用于生产环境的默认值。
+JWT_SECRET_KEY: str = os.getenv("JWT_SECRET_KEY", "")
+JWT_ALGORITHM: str = "HS256"
+
 # ================= 3. 文件上传配置 =================
 # 文件上传目录路径
 # 系统会自动创建该目录（如果不存在）

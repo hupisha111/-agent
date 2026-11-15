@@ -1,3 +1,4 @@
+
 """数据库操作 —— MariaDB"""
 
 import aiomysql
@@ -27,10 +28,24 @@ async def init_tables(pool) -> None:
                     issue_category  VARCHAR(50)  NOT NULL,
                     business_impact VARCHAR(30)  NOT NULL,
                     urgency_level   VARCHAR(10)  NOT NULL,
-                    warranty_status VARCHAR(20)  NOT NULL DEFAULT 'Unknown'
-                    
+                    warranty_status VARCHAR(20)  NOT NULL DEFAULT 'Unknown',
 
-                    
+                    -- ticket claim state
+                    status          VARCHAR(20)  NOT NULL DEFAULT 'pending',
+                    assigned_to     VARCHAR(50)  NULL,
+                    INDEX idx_tickets_status_routing (status, routing_decision)
+                )
+            """)
+            await cur.execute("""
+                CREATE TABLE IF NOT EXISTS ticket_operation_logs (
+                    id              INT AUTO_INCREMENT PRIMARY KEY,
+                    ticket_id       VARCHAR(30) NOT NULL,
+                    operator_id     VARCHAR(50) NOT NULL,
+                    operator_role   VARCHAR(30) NOT NULL,
+                    action          VARCHAR(30) NOT NULL,
+                    old_status      VARCHAR(20) NOT NULL,
+                    new_status      VARCHAR(20) NOT NULL,
+                    created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
                 )
             """)
             await cur.execute("""
@@ -90,18 +105,100 @@ async def insert_ticket(pool, ticket: dict) -> None:
 #查询product_records
 async def select_warranty(pool,sn_code):
     async with pool.acquire() as conn:
-        async with conn.cursor() as cur:
+        async with conn.cursor(aiomysql.DictCursor) as cur:
             await cur.execute(
                 "SELECT expire_date FROM product_records WHERE sn_code = %s",(sn_code,)
             )
             row = await cur.fetchone()
-    return row[0] if row else None
+    return row["expire_date"] if row else None
+
+
+async def select_claimable_tickets(pool, routing_decision: str) -> list[dict]:
+    """查询指定路由下仍待认领的工单。"""
+    async with pool.acquire() as conn:
+        async with conn.cursor(aiomysql.DictCursor) as cur:
+            await cur.execute(
+                """
+                SELECT ticket_id, issue_category
+                FROM tickets
+                WHERE status = %s
+                  AND assigned_to IS NULL
+                  AND routing_decision = %s
+                ORDER BY id ASC
+                """,
+                ("pending", routing_decision),
+            )
+            return await cur.fetchall()
+
+
+async def claim_ticket_in_database(
+    pool,
+    ticket_id: str,
+    routing_decision: str,
+    operator_id: str,
+    operator_role: str,
+) -> bool:
+    """在一个事务中认领工单并记录成功操作日志。"""
+    async with pool.acquire() as conn:
+        await conn.begin()
+        try:
+            async with conn.cursor() as cur:
+                await cur.execute(
+                    """
+                    UPDATE tickets
+                    SET status = %s,
+                        assigned_to = %s
+                    WHERE ticket_id = %s
+                      AND status = %s
+                      AND assigned_to IS NULL
+                      AND routing_decision = %s
+                    """,
+                    (
+                        "processing",
+                        operator_id,
+                        ticket_id,
+                        "pending",
+                        routing_decision,
+                    ),
+                )
+
+                if cur.rowcount != 1:
+                    await conn.rollback()
+                    return False
+
+                await cur.execute(
+                    """
+                    INSERT INTO ticket_operation_logs (
+                        ticket_id,
+                        operator_id,
+                        operator_role,
+                        action,
+                        old_status,
+                        new_status
+                    ) VALUES (%s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        ticket_id,
+                        operator_id,
+                        operator_role,
+                        "claim",
+                        "pending",
+                        "processing",
+                    ),
+                )
+
+            await conn.commit()
+            return True
+        except BaseException:
+            await conn.rollback()
+            raise
+
 
 #生成ticket_id的函数,由硬编码生成,而不是llm自己瞎编
 async def generate_ticket_id(pool) -> str:
     today =datetime.now().strftime("%Y%m%d")
     async with pool.acquire() as conn:
-        async with conn.cursor() as cur:
+        async with conn.cursor(aiomysql.DictCursor) as cur:
             await cur.execute(
                 """
                 INSERT INTO ticket_sequences (date_str, seq)
@@ -114,13 +211,13 @@ async def generate_ticket_id(pool) -> str:
                 "SELECT seq FROM ticket_sequences WHERE date_str = %s",
                 (today,),
             )
-            seq = (await cur.fetchone())[0]#fetchone()取出的是(seq,)的tuple格式数据,因为不知道tuple里面有几个字段,所以用tuple,然后再[0]取出seq数据.
+            seq = (await cur.fetchone())["seq"]
         await conn.commit()
     return f"CS-{today}-{seq:04d}"
 
 async def generate_extracted_data(pool,sn_code):
     async with pool.acquire() as conn:
-        async with conn.cursor() as cur:
+        async with conn.cursor(aiomysql.DictCursor) as cur:
             await cur.execute(
                 """
                 SELECT model_number,batch_code,order_id FROM product_records WHERE sn_code = %s
@@ -139,9 +236,9 @@ async def generate_extracted_data(pool,sn_code):
             else:
                 extracted_data = {
                     "sn_code": sn_code,
-                    "model_number": row[0],
-                    "batch_code": row[1],
-                    "order_id": row[2],
+                    "model_number": row["model_number"],
+                    "batch_code": row["batch_code"],
+                    "order_id": row["order_id"],
                 }
         await conn.commit()
     return extracted_data

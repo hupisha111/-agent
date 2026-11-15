@@ -2,7 +2,7 @@
   "meta": {
     "name": "SOP RAG 检索评测集 v1",
     "created": "2026-09-04",
-    "source_doc": "data/sop/sop_document.txt",
+    "source_doc": "data/sop/scenarios/*.md",
     "topk": 3,
     "purpose": "检索基线与拒答门槛校准；门槛确定后需要另建未参与调参的最终测试集。",
     "description": "recall_cases 每条有唯一期望场景，用于 Recall@3 / MRR；diagnostic_cases 预期不直接采用某个 SOP，用于观察无匹配问题的原始向量分数。"

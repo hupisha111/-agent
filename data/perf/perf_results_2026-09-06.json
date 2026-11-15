@@ -1,0 +1,84 @@
+{
+  "environment": {
+    "date": "2026-09-06",
+    "model": "deepseek-chat",
+    "embedding_model": "text-embedding-v1",
+    "sop_scenarios": 18,
+    "runs_per_text_group": 3
+  },
+  "startup_ms": {
+    "baseline": [9821.554, 7732.950],
+    "optimized_with_eager_ocr": [7622.420, 5941.585],
+    "baseline_median": 8777.252,
+    "optimized_median": 6782.003,
+    "median_reduction_percent": 22.73,
+    "discarded_lazy_ocr_experiment": [1856.939, 2466.187]
+  },
+  "rag_startup_ms": {
+    "baseline": [3792.645, 4173.127],
+    "optimized": [774.187, 927.274],
+    "vector_store_baseline": [1476.156, 1868.715],
+    "vector_store_loaded": [96.857, 100.828]
+  },
+  "full_text_request_ms": {
+    "baseline": [9110.341, 7963.870, 8576.791],
+    "optimized": [5475.359, 4350.930, 4278.653],
+    "baseline_median": 8576.791,
+    "optimized_median": 4350.930,
+    "median_reduction_percent": 49.27
+  },
+  "clear_query_rag_ms": {
+    "baseline": [1061.101, 1310.753, 1007.716],
+    "optimized": [397.036, 200.149, 214.791],
+    "baseline_median": 1061.101,
+    "optimized_median": 214.791,
+    "median_reduction_percent": 79.76
+  },
+  "median_token_usage": {
+    "baseline_total": 7316,
+    "optimized_total": 4140,
+    "reduction_percent": 43.41,
+    "baseline_llm_calls": 4,
+    "optimized_clear_query_llm_calls": 2
+  },
+  "rag_quality_adaptive_rewrite": {
+    "recall_at_1": 0.9231,
+    "recall_at_3": 1.0,
+    "mrr": 0.9615,
+    "positive_rewrite_count": 2,
+    "positive_case_count": 26,
+    "positive_rewrite_rate": 0.0769,
+    "average_latency_ms": 525.37,
+    "negative_query_rejection": 0.6,
+    "safety_false_rejection_count": 0
+  },
+  "regressions": {
+    "full_text_ticket_created": true,
+    "a7_ticket_created": true,
+    "a7_safety_warning_first": true,
+    "a7_rag_before_ticket": true
+  },
+  "post_review_verification": {
+    "startup_ms": [7622.420, 5941.585],
+    "vector_store_load_ms": [102.517, 93.430],
+    "ocr_startup_ms": [5144.537, 3628.137],
+    "ocr_initialization": "eager_and_reused_for_process_lifetime",
+    "full_text_request_ms": 9759.468,
+    "a7_request_ms": 7021.431,
+    "full_text_ticket_id": "CS-20260906-0017",
+    "a7_ticket_id": "CS-20260906-0018",
+    "final_state_message_type": "AIMessage",
+    "mixed_save_ticket_guard_verified": true,
+    "rag_positive_case_count": 26,
+    "rag_recall_at_1": 0.9231,
+    "rag_recall_at_3": 1.0,
+    "rag_mrr": 0.9615,
+    "rag_rewrite_count": 2,
+    "note": "Post-terminal-node single-request latency is retained as regression evidence, not used to replace the three-run median because Redis cold connection and public API latency varied."
+  },
+  "notes": [
+    "Latency includes public network variability from DeepSeek and DashScope.",
+    "The stable full-text prompt explicitly asks to create a ticket so tool paths are comparable.",
+    "OCR inference was not optimized; eager startup initialization is retained so the first attachment request does not pay model startup cost."
+  ]
+}
